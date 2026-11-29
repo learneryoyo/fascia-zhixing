@@ -654,7 +654,7 @@ function bodyMapMarkup({
         <canvas class="body-map__canvas" tabindex="0" aria-label="可旋转的人体示意，${facing}，当前选中${attr(
           selectedRegion?.name ?? "",
         )}。按住拖拽旋转，左右方向键切换区域。"></canvas>
-        ${real ? `<p class="body-map__loading" role="status">模型加载中…</p>` : ""}
+        ${real ? `<p class="body-map__loading" role="status">肌肉模型加载中（约 5 MB，慢网络请稍等）…</p>` : ""}
       </div>
       ${anatomy && slot === "board" ? `<div class="body-map__tools" role="group" aria-label="模型缩放">
         <button type="button" data-body-action="out" aria-label="缩小模型">−</button>
@@ -736,7 +736,6 @@ function bindBodyMap(root, { onSelectRegion, onSelectStructure, onScaleChange } 
     return stopSlot;
   }
 
-  map.dataset.bodyLoad = "loading";
   const settle = (result) => {
     // 加载期间宿主可能已被重绘或移除，此时不再启动，避免泄漏 WebGL 上下文。
     if (map.isConnected === false) return;
@@ -748,11 +747,37 @@ function bindBodyMap(root, { onSelectRegion, onSelectStructure, onScaleChange } 
     }
   };
 
-  try {
-    loader.loadBodyVista().then(settle).catch(() => settle({ ok: false }));
-  } catch (error) {
-    settle({ ok: false });
+  const start = () => {
+    map.dataset.bodyLoad = "loading";
+    try {
+      loader.loadBodyVista().then(settle).catch(() => settle({ ok: false }));
+    } catch (error) {
+      settle({ ok: false });
+    }
+  };
+
+  // 用户自己开了流量节省模式：别替他决定花掉这 5 MB，等点一下再下。
+  // 页面其余部分（文字、部位说明、其它插图）不依赖模型，先看这些完全够用。
+  const connection =
+    typeof navigator !== "undefined" &&
+    (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+  if (connection && connection.saveData) {
+    map.dataset.bodyLoad = "deferred";
+    const stage = map.querySelector?.(".body-map__stage");
+    if (stage && typeof stage.insertAdjacentHTML === "function") {
+      stage.insertAdjacentHTML(
+        "beforeend",
+        '<button type="button" class="body-map__defer">加载三维肌肉模型（约 5 MB）</button>',
+      );
+      stage.querySelector?.(".body-map__defer")?.addEventListener("click", (event) => {
+        event.currentTarget.remove();
+        start();
+      });
+    }
+    return stopSlot;
   }
+
+  start();
 
   return stopSlot;
 }

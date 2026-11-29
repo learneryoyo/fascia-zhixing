@@ -226,6 +226,39 @@
   text-align: center;
 }
 
+/* 开了流量节省模式：不自动下 5 MB，给一个明确的手动入口 */
+.body-map__defer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 20px;
+  border: 1px solid rgba(185, 208, 216, 0.55);
+  border-radius: 999px;
+  background: rgba(28, 47, 56, 0.88);
+  color: var(--stage-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.body-map__defer:hover {
+  border-color: var(--tint);
+  background: var(--stage-soft);
+}
+
+.body-map[data-body-load="deferred"] .body-map__loading,
+.body-map[data-body-load="deferred"] .body-map__hint {
+  display: none;
+}
+
+/* 模型没加载出来时，explore 页自己那句"拖动旋转"同样会误导 */
+.explore-stage__canvas:has(.body-map[data-body-load="deferred"]) .explore-stage__hint,
+.explore-stage__canvas:has(.body-map[data-body-load="failed"]) .explore-stage__hint {
+  display: none;
+}
+
 .body-map__loading {
   position: absolute;
   right: 0;

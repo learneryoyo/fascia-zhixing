@@ -138,7 +138,7 @@
       }
     };
 
-    // 文字与海报先出，模型等首屏空闲后再加载，避免 12.7 MB 数据阻塞首帧。
+    // 文字与海报先出，模型等首屏空闲后再加载，避免 7 MB 数据阻塞首帧。
     const schedule =
       typeof window.requestIdleCallback === "function"
         ? (fn) => window.requestIdleCallback(fn, { timeout: 1500 })

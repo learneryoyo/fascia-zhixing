@@ -2,7 +2,7 @@
   "repository": "https://github.com/FreedomIntelligence/BodyVista",
   "commit": "166c94b5f80bf371cba0295467427ed8c14edddf",
   "license": "CC BY-SA 4.0; retain BodyParts3D CC BY-SA 2.1 Japan attribution",
-  "modifications": "Selected the 460 audited muscle/tendon IDs; reused main-atlas display geometry; changed coordinates to Y-up and uniformly scaled; repacked as local typed arrays. No motion bindings or force data reused.",
+  "modifications": "Selected the 460 audited muscle/tendon IDs; reused main-atlas display geometry; changed coordinates to Y-up and uniformly scaled; quantized positions to 16-bit integers and normals to 8-bit integers over the whole-body bounding box, decoded to Float32 in the browser; repacked as local typed arrays. No motion bindings or force data reused.",
   "parts": [
     {
       "id": "z_2b3e1cd7bf55f6d1",

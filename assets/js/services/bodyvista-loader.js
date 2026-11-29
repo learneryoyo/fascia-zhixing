@@ -1,7 +1,12 @@
-/* services/bodyvista-loader —— 按需加载 12.7 MB 的 BodyVista 肌肉数据（经典脚本，file:// 可用） */
+/* services/bodyvista-loader —— 按需加载 BodyVista 肌肉数据（经典脚本，file:// 可用） */
 (function () {
   const SRC = "assets/js/data/bodyvista.js";
-  const TIMEOUT = 10000;
+  /**
+   * 兜底超时只防"永远不回调"，不能当成"网速慢就算失败"。
+   * 量化后这个文件 7.3 MB（gzip 约 4.7 MB），1 Mbps 的链路上要下 60 秒以上，
+   * 10 秒超时会把正常加载误判成失败，直接跳到"模型未能加载"。
+   */
+  const TIMEOUT = 120000;
   let pending = null;
 
   /**

@@ -36,8 +36,34 @@ const context = vm.createContext({
   window: {},
 });
 const load = (file) => vm.runInContext(read(file), context, { filename: file });
+// 首页现在只加载自己真正用到的模块，整套内容库不再跟着首屏一起下载。
+// 下面的断言要校验全部内容数据，所以在这里显式列出，不再依赖 index.html 的脚本清单——
+// 否则精简首页会把测试一起拆掉。
+const CONTENT = [
+  'assets/js/components/culture-media.js',
+  'assets/js/components/exercise-figure.js',
+  'assets/js/services/search.js',
+  'assets/js/components/cards.js',
+  'assets/js/data/culture.js',
+  'assets/js/components/wuxing-diagram.js',
+  'assets/js/data/articles.js',
+  'assets/js/data/exercises.js',
+  'assets/js/data/programs.js',
+  'assets/js/data/qa.js',
+  'assets/js/data/sources.js',
+  'assets/js/components/sources.js',
+  'assets/js/data/lines.js',
+  'assets/js/data/jingjin.js',
+  'assets/js/data/commentary-cases.js',
+  'assets/js/data/posture.js',
+  'assets/js/components/classic-quote.js',
+  'assets/js/data/index.js',
+  'assets/js/services/storage.js',
+  'assets/js/services/timer.js',
+  'assets/js/components/retest.js',
+];
 const scripts = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map((match) => match[1]);
-for (const file of scripts) {
+for (const file of [...new Set([...scripts, ...CONTENT])]) {
   if (['assets/js/boot.js', 'assets/js/shell.js', 'assets/js/page.js', 'assets/js/pages/home.js'].includes(file)) continue;
   load(file);
 }

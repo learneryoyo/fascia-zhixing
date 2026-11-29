@@ -42,15 +42,8 @@ function values(index) {
   return Array.from({length: count}, (_, i) => a.componentType === 5126
     ? view.getFloat32(i * size, true) : size === 2 ? view.getUint16(i * size, true) : view.getUint32(i * size, true));
 }
-const chunks = [], parts = [], provenance = [];
-let offset = 0;
-function append(array, Type) {
-  while (offset % 4) { chunks.push(Buffer.alloc(1)); offset++; }
-  const data = Buffer.from(new Type(array).buffer);
-  const location = [offset, array.length];
-  chunks.push(data); offset += data.length;
-  return location;
-}
+// 先把每个面片读成原始 Float32，量化要等全局包围盒算出来才能做。
+const surfaces = [], provenance = [];
 for (const mesh of gltf.meshes) {
   if (!audited.has(mesh.name)) continue;
   const record = records.get(mesh.name), p = mesh.primitives[0];
@@ -68,25 +61,67 @@ for (const mesh of gltf.meshes) {
   const region = /trapezius|levator scapulae|sternocleidomastoid|scalene|splenius/.test(record.english) ? 'shoulder-neck'
     : /pectoralis|latissimus|serratus|rhomboid|intercostal|erector spinae/.test(record.english) ? 'chest-back'
     : /glute|iliacus|psoas|piriformis|obturator|gemell/.test(record.english) ? 'hip' : '';
-  parts.push({id: mesh.name, name: record.name, region, center, radius: Math.hypot(...max.map((n, i) => n - min[i])) / 2,
-    positions: append(positions, Float32Array), normals: append(normals, Float32Array), indices: append(indices, Uint16Array)});
+  surfaces.push({id: mesh.name, name: record.name, region, center, radius: Math.hypot(...max.map((n, i) => n - min[i])) / 2,
+    positions, normals, indices});
   provenance.push({id: record.id, name: record.name, english: record.english, source_attribution: record.source_attribution});
+}
+assert.equal(surfaces.length, 460);
+
+// 量化：位置 Float32 → Int16（按全局包围盒归一），法线 Float32 → Int8。
+// 全身跨度 1.67 m 分到 65535 级，步长 0.026 mm，画面上看不出来；
+// 法线 127 级，着色器里本来就 normalize，只有 1.4° 的取整误差。
+// 传输体积 12.3 MB → 7.2 MB（gzip 后 8.5 MB → 4.5 MB），解码回 Float32 是毫秒级。
+const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+for (const part of surfaces) for (let i = 0; i < part.positions.length; i += 3) for (let k = 0; k < 3; k++) {
+  lo[k] = Math.min(lo[k], part.positions[i + k]); hi[k] = Math.max(hi[k], part.positions[i + k]);
+}
+const origin = lo.map((n, i) => (n + hi[i]) / 2);
+const extent = Math.max(...hi.map((n, i) => (n - lo[i]) / 2));
+const LEVELS = 32767;
+
+const chunks = [], parts = [];
+let offset = 0;
+function append(array, Type) {
+  while (offset % 4) { chunks.push(Buffer.alloc(1)); offset++; }
+  const data = Buffer.from(new Type(array).buffer);
+  const location = [offset, array.length];
+  chunks.push(data); offset += data.length;
+  return location;
+}
+for (const part of surfaces) {
+  const count = part.positions.length;
+  const qPos = new Int16Array(count), qNrm = new Int8Array(count);
+  for (let i = 0; i < count; i++) {
+    const n = Math.round((part.positions[i] - origin[i % 3]) / extent * LEVELS);
+    qPos[i] = Math.max(-LEVELS, Math.min(LEVELS, n));
+    qNrm[i] = Math.max(-127, Math.min(127, Math.round(part.normals[i] * 127)));
+  }
+  parts.push({...part, positions: append(qPos, Int16Array), normals: append(qNrm, Int8Array),
+    indices: append(part.indices, Uint16Array)});
 }
 assert.equal(parts.length, 460);
 const output = path.join(root, 'assets/models/bodyvista');
 fs.mkdirSync(output, {recursive: true});
 const encoded = Buffer.concat(chunks).toString('base64');
+const quant = {origin, extent, levels: LEVELS};
 fs.writeFileSync(path.join(root, 'assets/js/data/bodyvista.js'), `/* BodyVista ${tree.sha}; 460 audited Z-Anatomy muscle/tendon surfaces; CC BY-SA 4.0. See assets/models/bodyvista. */
 (function () {
+  const quant = ${JSON.stringify(quant)};
   const metadata = ${JSON.stringify(parts)};
   let parts;
   __M['data/bodyvista'] = { getParts() {
     if (parts) return parts;
     const bytes = Uint8Array.from(atob('${encoded}'), c => c.charCodeAt(0));
-    parts = metadata.map(p => ({...p,
-      positions: new Float32Array(bytes.buffer, ...p.positions),
-      normals: new Float32Array(bytes.buffer, ...p.normals),
-      indices: new Uint16Array(bytes.buffer, ...p.indices)}));
+    // 位置是 Int16、法线是 Int8，这里一次性还原成 Float32，调用方拿到的仍是普通 Float32Array。
+    parts = metadata.map(p => {
+      const qp = new Int16Array(bytes.buffer, ...p.positions);
+      const positions = new Float32Array(qp.length);
+      for (let i = 0; i < qp.length; i++) positions[i] = quant.origin[i % 3] + qp[i] / quant.levels * quant.extent;
+      const qn = new Int8Array(bytes.buffer, ...p.normals);
+      const normals = new Float32Array(qn.length);
+      for (let i = 0; i < qn.length; i++) normals[i] = qn[i] / 127;
+      return {...p, positions, normals, indices: new Uint16Array(bytes.buffer, ...p.indices)};
+    });
     return parts;
   } };
 })();
@@ -94,5 +129,5 @@ fs.writeFileSync(path.join(root, 'assets/js/data/bodyvista.js'), `/* BodyVista $
 for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'ASSET_ATTRIBUTION.md', 'Z-Anatomy-License.txt', 'atlas-muscles.json']) fs.copyFileSync(path.join(source, file), path.join(output, file));
 fs.writeFileSync(path.join(output, 'provenance.json'), JSON.stringify({repository: 'https://github.com/FreedomIntelligence/BodyVista', commit: tree.sha,
   license: 'CC BY-SA 4.0; retain BodyParts3D CC BY-SA 2.1 Japan attribution',
-  modifications: 'Selected the 460 audited muscle/tendon IDs; reused main-atlas display geometry; changed coordinates to Y-up and uniformly scaled; repacked as local typed arrays. No motion bindings or force data reused.', parts: provenance}, null, 2));
-console.log(`Prepared ${parts.length} surfaces, ${(offset / 1024 / 1024).toFixed(1)} MiB geometry.`);
+  modifications: 'Selected the 460 audited muscle/tendon IDs; reused main-atlas display geometry; changed coordinates to Y-up and uniformly scaled; quantized positions to 16-bit integers and normals to 8-bit integers over the whole-body bounding box, decoded to Float32 in the browser; repacked as local typed arrays. No motion bindings or force data reused.', parts: provenance}, null, 2));
+console.log(`Prepared ${parts.length} surfaces, ${(offset / 1024 / 1024).toFixed(1)} MiB quantized geometry.`);

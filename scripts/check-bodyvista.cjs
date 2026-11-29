@@ -18,7 +18,9 @@ for (const part of parts) {
   assert(part.normals.every(Number.isFinite));
   assert(part.indices.every(i => i < part.positions.length / 3));
   for (let i = 0; i < part.positions.length; i += 3) {
-    assert(Math.hypot(...part.positions.subarray(i, i + 3).map((n, axis) => n - part.center[axis])) <= part.radius + 1e-6,
+    // 位置是 Int16 量化的，解码后每个轴最多偏 0.837/32767/2 ≈ 1.3e-5（约 0.013 mm），
+    // 半径容差留到 1e-4 足以覆盖三轴叠加，同时仍能挡住真正跑偏的顶点。
+    assert(Math.hypot(...part.positions.subarray(i, i + 3).map((n, axis) => n - part.center[axis])) <= part.radius + 1e-4,
       'picking bounds enclose every vertex');
   }
 }
