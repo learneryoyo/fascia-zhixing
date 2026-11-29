@@ -145,6 +145,15 @@ function topicsMarkup() {
   topics.push(
     {
       index: "05",
+      title: "久坐体态：10 种常见模式与调整",
+      description: "从头前伸、圆肩到塌坐、手机颈，按生活场景查看研究数据、调整顺序和就医边界。",
+      href: "posture.html",
+      articles: 10,
+      extra: "进入久坐体态",
+      color: "var(--primary)",
+    },
+    {
+      index: "06",
       title: "筋膜是什么，以及哪些说法先别信",
       description: "先读概念，再看筋膜枪红绿灯和常见误区。颜色不是健康评分。",
       href: "library.html?tab=myths",
@@ -153,13 +162,22 @@ function topicsMarkup() {
       color: "var(--warm)",
     },
     {
-      index: "06",
-      title: "基础概念 · 疼痛与不确定",
-      description: "疼痛为什么不能简单归因，以及练习时如何读身体信号。",
-      href: "library.html?tab=articles",
-      articles: 3,
+      index: "07",
+      title: "筋膜基础",
+      description: "从三套筋膜定义开始，了解组织层次、日常活动和证据判断。",
+      href: "article.html?id=art-fascia-three-definitions",
+      articles: 4,
       extra: "浏览文章",
       color: "var(--muted)",
+    },
+    {
+      index: "08",
+      title: "十二条经线图谱",
+      description: "沿着车站认识肌筋膜经线，查看久坐关联、动作建议与出处。",
+      href: "lines.html",
+      articles: 12,
+      extra: "查看经线图谱",
+      color: "var(--primary)",
     },
   );
 

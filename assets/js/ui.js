@@ -143,6 +143,39 @@ const Breadcrumbs = (items) => `
 const InlineLink = (to, children) =>
   `<a class="inline-link" href="${attr(to)}">${children}${icon("ArrowRight", 14)}</a>`;
 
+/**
+ * 归档页顶部说明条：这一页已移出主路径，页面内容一字未删。
+ * @param {{label:string}} options 本页名称
+ */const ArchiveNotice = ({ label } = {}) => `
+  <aside class="cx-archive-bar">
+    ${Breadcrumbs([
+      { label: "东方动养", to: "culture.html" },
+      { label: "更多文化背景" },
+      { label: label || "本页" },
+    ])}
+    <p class="cx-archive-bar__note">
+      ${icon("BookMarked", 15)}
+      <span><strong>更多文化背景</strong> · 这一页与体态主线关系较远，保留为文化背景阅读。<a href="culture.html">返回东方动养</a></span>
+    </p>
+  </aside>`;
+
+/** 三章之间的互相链接，末尾固定回到入口。 */
+const CHAPTER_LINKS = [
+  { id: "jingjin", href: "culture-jingjin.html", label: "01 经筋" },
+  { id: "maps", href: "culture-maps.html", label: "02 三套地图" },
+  { id: "daoyin", href: "culture-daoyin.html", label: "03 导引" },
+];
+
+const ChapterNav = ({ current } = {}) => `
+  <nav class="cx-chapter-nav" aria-label="章节导航">
+    ${CHAPTER_LINKS.map((item) =>
+      item.id === current
+        ? `<span class="cx-chapter-nav__item is-current" aria-current="page">${item.label}</span>`
+        : `<a class="cx-chapter-nav__item" href="${attr(item.href)}">${item.label}</a>`,
+    ).join("")}
+    <a class="cx-chapter-nav__item cx-chapter-nav__back" href="culture.html">回到东方动养</a>
+  </nav>`;
+
 const SourceStatus = (verified = false) => `
   <span class="source-status${verified ? " is-verified" : ""}">
     <span class="source-status__dot" aria-hidden="true"></span>
@@ -182,5 +215,5 @@ function announce(message) {
   }, 60);
 }
 
-  __M["ui"] = { esc, attr, cx, Badge, ReviewBadge, SectionHeading, DemoNotice, EmptyState, Tabs, bindTabs, Breadcrumbs, InlineLink, SourceStatus, FieldError, PageHead, announce };
+  __M["ui"] = { esc, attr, cx, Badge, ReviewBadge, SectionHeading, DemoNotice, EmptyState, Tabs, bindTabs, Breadcrumbs, ArchiveNotice, ChapterNav, InlineLink, SourceStatus, FieldError, PageHead, announce };
 })();

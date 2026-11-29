@@ -42,27 +42,32 @@ for (const file of scripts) {
   load(file);
 }
 context.__M.page = { startPage() {}, setTitle() {} };
+load('assets/js/data/yingwei.js');
 load('assets/js/pages/home.js');
 
-// Exercise the real home handlers repeatedly: each selection must render once.
-const wx = main.querySelector('[data-wx-figure]');
-const board = main.querySelector('[data-region-map]');
+// 首页现在是“一个模型宿主 + 三个入口”：整页只写一次，画布不随交互重建
+// （重建会销毁 WebGL 会话）。重复重绘的检查改由体态页的右栏承担。
 function nodeFor(owner, dataset) {
   return { owner, dataset, closest(selector) {
     return (selector.includes('data-wuxing') && dataset.wuxing) ||
       (selector.includes('data-region') && dataset.region) ? this : null;
   } };
 }
-for (let i = 0; i < 20; i++) {
-  const beforeWx = wx.writes;
-  wx.dispatch('click', nodeFor(wx, { wuxing: i % 2 ? 'mu' : 'huo' }));
-  assert.equal(wx.writes, beforeWx + 1, 'one render per five-phase selection');
-  const beforeBoard = board.writes;
-  board.dispatch('click', nodeFor(board, { region: i % 2 ? 'shoulder-neck' : 'chest-back' }));
-  assert.equal(board.writes, beforeBoard + 1, 'one render per body selection');
-}
-assert.equal(wx.events.click.size, 1);
-assert.equal(board.events.click.size, 1);
+assert.equal(main.writes, 1, 'home paints the page once');
+const homeMarkup = main.innerHTML;
+assert.equal((homeMarkup.match(/data-body-slot="home"/g) || []).length, 1, 'one hero model host');
+assert.ok(!homeMarkup.includes('data-region-map'), 'home no longer owns a delegated region host');
+assert.ok(!homeMarkup.includes('data-retest-root'), 'home no longer embeds the shared retest');
+assert.ok(homeMarkup.includes('assets/img/home-bodyvista-poster.webp'), 'hero ships the poster image');
+assert.ok(homeMarkup.includes('image-credits.html#bodyvista'), 'model attribution is present');
+assert.equal((homeMarkup.match(/class="home-door"/g) || []).length, 3, 'three entry doors');
+
+context.window.location = { href: '' };
+const homeMap = main.querySelector('[data-home-map]');
+homeMap.dispatch('click', nodeFor(homeMap, { region: 'shoulder-neck' }));
+assert.equal(context.window.location.href, 'posture.html?pattern=forward-head', 'body part opens the posture page');
+assert.equal(main.writes, 1, 'selecting a body part does not repaint the page');
+assert.equal(homeMap.events.click.size, 1, 'single delegated listener on the model host');
 
 // The SVG can be replaced during activation; focus follows the replacement.
 const focusHost = new Host();
@@ -82,7 +87,7 @@ const figures = context.__M['components/exercise-figure'];
 assert.ok(figures.exerciseFigureMarkup({ exercise: sampleExercise }).includes('data-source="ai-generated"'));
 assert.ok(figures.exerciseFigureMarkup({ exercise: sampleExercise, preferPhoto: false }).includes('<svg'));
 assert.ok(context.__M['components/cards'].exerciseCardMarkup(sampleExercise).includes('AI 姿势参考'));
-for (const id of ['ex-neck-nod', 'ex-doorway-chest', 'ex-hip-hinge', 'ex-shoulder-roll', 'ex-thoracic-rotation', 'ex-cat-cow']) {
+for (const id of ['ex-neck-nod', 'ex-doorway-chest', 'ex-hip-hinge', 'ex-shoulder-roll', 'ex-thoracic-rotation', 'ex-cat-cow', 'ex-wall-angel', 'ex-hip-90-90', 'ex-side-lying-leg']) {
   const exercise = context.__M['data/exercises'].exerciseById(id);
   assert.ok(exercise.referenceImage, `${id} has a pose reference`);
   for (const file of [exercise.referenceImage.src, exercise.referenceImage.small]) assert.ok(fs.existsSync(path.join(root, file)), file);
@@ -93,7 +98,7 @@ for (const article of articles) {
   assert.ok(article.sections.length);
   for (const id of article.sourceIds) assert.ok(sources.some((source) => source.id === id), `missing ${id}`);
 }
-for (const id of ['art-wuxing-reading', 'art-solar-terms-reading', 'art-daoyin-versions']) {
+for (const id of ['art-wuxing-reading', 'art-solar-terms-reading', 'art-daoyin-versions', 'art-jingjin-reading', 'art-yitong-weishu', 'art-three-commentaries']) {
   assert.ok(articles.some((item) => item.id === id));
 }
 for (const item of practiceVersions.slice(0, 3)) assert.ok(item.teachingUrl.startsWith('https://www.chqa.org.cn/'));
@@ -104,19 +109,112 @@ const cards = context.__M['components/cards'];
 assert.ok(cards.articleRowMarkup(articles.find((item) => item.id === 'art-solar-terms-reading')).includes('来源页已核对'));
 assert.ok(cards.articleRowMarkup(articles.find((item) => item.id === 'art-wuxing-reading')).includes('来源待核验'));
 
-// Storage access itself can throw in restricted/file browser environments.
-Object.defineProperty(context.window, 'localStorage', { get() { throw new Error('blocked'); } });
+// ---------- 古籍数据完整性 ----------
+const { jingjinLines, commentaryCases } = context.__M['data/index'];
+const { classicLayers } = context.__M['data/sources'];
+const layerKeys = new Set(classicLayers.map((layer) => layer.key));
+const locatorPattern = /^卷第[一二三四五六七八九十]+·[^页]+第[一二三四五六七八九十]+/;
+assert.ok(sources.some((source) => source.id === 'src-lingshu-sanjiazhu'), 'Lingshu source registered');
+assert.equal(jingjinLines.length, 12, 'twelve sinew meridians');
+assert.equal(new Set(jingjinLines.map((line) => line.id)).size, jingjinLines.length);
+for (const line of jingjinLines) {
+  assert.ok(line.knots.length && line.symptoms && line.name);
+  assert.ok(Array.isArray(line.postureIds));
+  assert.ok(line.lineRelation.includes('不同的模型'));
+  for (const citation of line.citations) {
+    assert.ok(sources.some((source) => source.id === citation.sourceId), `missing citation source ${citation.sourceId}`);
+  }
+  for (const quote of line.quotes) {
+    assert.ok(layerKeys.has(quote.layer), `${line.id} quote layer ${quote.layer}`);
+    assert.match(quote.locator, locatorPattern, `${line.id} locator`);
+    assert.ok(!quote.locator.includes('页'), `${line.id} locator must not use pages`);
+    assert.ok(quote.text.length > 0);
+  }
+}
+for (const item of commentaryCases) {
+  assert.ok(item.publishAs && item.forbidAs);
+  assert.ok(['同证异说', '异证异说', '传抄讹误', '文本阙失'].includes(item.relation));
+  const fields = [item.classic, ...(item.collations || []), item.mazhi, item.yangshangshan, item.zhangjiebin].filter(Boolean);
+  assert.ok(fields.length >= 2, `${item.id} has at least two layers`);
+  for (const field of fields) {
+    assert.match(field.locator, locatorPattern, `${item.id} layer locator`);
+    assert.ok(!field.locator.includes('页'));
+  }
+}
+for (const id of ['art-jingjin-reading', 'art-yitong-weishu', 'art-three-commentaries']) {
+  const article = articles.find((item) => item.id === id);
+  assert.ok(article.sourceIds.includes('src-lingshu-sanjiazhu'));
+  assert.equal(article.reviewStatus, 'demo_pending_review');
+  assert.ok(article.cultureTags.includes('jingjin'));
+}
+
+// 禁用词：经筋、三家注、新增文章与问答里不得出现操作性表述。
+const newText = JSON.stringify([
+  jingjinLines,
+  commentaryCases,
+  articles.filter((item) => ['art-jingjin-reading', 'art-yitong-weishu', 'art-three-commentaries'].includes(item.id)),
+  context.__M['data/qa'].qaEntries.filter((item) => item.id.startsWith('qa-jingjin') || item.id.startsWith('qa-yitong') || item.id.startsWith('qa-shidong') || item.id.startsWith('qa-three') || item.id.startsWith('qa-yingwei')),
+]);
+const bannedPatterns = [/进针/, /留针/, /扎入/, /刺入/, /烧针/, /放血操作/, /深度\s*\d/, /角度\s*\d/, /次数\s*\d/];
+for (const pattern of bannedPatterns) assert.ok(!pattern.test(newText), `banned operation wording ${pattern}`);
+
+// 说法核查：id 唯一、结论标签在既有集合内。
+const postureData = context.__M['data/posture'];
+assert.equal(new Set(postureData.fasciaMyths.map((item) => item.id)).size, postureData.fasciaMyths.length);
+const verdictLabels = new Set(['明确警告', '过度简化', '证据不足', '科学边界']);
+for (const item of postureData.fasciaMyths) assert.ok(verdictLabels.has(item.verdictLabel), item.id);
+
+// ---------- 存储 ----------
 const storage = context.__M['services/storage'];
+const { viewedService } = storage;
+const beforeCount = viewedService.count();
+assert.equal(viewedService.mark('check-unique'), true);
+assert.equal(viewedService.mark('check-unique'), false);
+assert.equal(viewedService.count(), beforeCount + 1);
+storage.clearAllUserData();
+storage.__testing.memoryStorage.setItem(storage.KEYS.viewedPostures, JSON.stringify({ version: 1, data: 42 }));
+assert.equal(viewedService.get().length, 0, 'corrupted viewed list falls back to empty');
+
+// 受限存储：localStorage 读取抛错时仍能工作。
+Object.defineProperty(context.window, 'localStorage', { get() { throw new Error('blocked'); } });
 assert.equal(storage.getStorage(), storage.__testing.memoryStorage);
-storage.pendingExerciseService.set('ex-check');
-assert.equal(storage.pendingExerciseService.get(), 'ex-check');
+assert.equal(viewedService.mark('restricted-ok'), true);
+assert.equal(viewedService.has('restricted-ok'), true);
+
+// 倒计时：暂停后不累计，结束后不再增长。
+const timer = context.__M['services/timer'];
+let state = timer.startTimer(timer.createTimer(), 1000);
+state = timer.pauseTimer(state, 4000);
+assert.equal(state.accumulatedMs, 3000);
+state = timer.resumeTimer(state, 10000);
+assert.equal(timer.elapsedMs(state, 12000), 5000);
+state = timer.finishTimer(state, 12000);
+assert.equal(state.accumulatedMs, 5000);
+assert.equal(timer.elapsedMs(state, 99999), 5000);
+assert.equal(timer.formatDuration(30), '0:30');
+
+// 五十营换算：基准数字必须能被读者独立复算。
+const yingwei = context.__M['data/yingwei'];
+let calc = yingwei.fiftyYing({ mode: 'breaths', value: 270 });
+assert.equal(calc.weeks, 1);
+assert.equal(calc.ke, 2);
+assert.equal(calc.chi, 162);
+calc = yingwei.fiftyYing({ mode: 'breaths', value: 13500 });
+assert.equal(calc.weeks, 50);
+assert.equal(calc.ke, 100);
+assert.equal(calc.chi, 8100);
+calc = yingwei.fiftyYing({ mode: 'weeks', value: 50 });
+assert.equal(calc.breaths, 13500);
+assert.equal(calc.ke, 100);
+assert.equal(yingwei.fiftyYing({ mode: 'breaths', value: 0 }).ok, false);
 
 load('assets/js/pages/culture.js');
 assert.ok(main.innerHTML.includes('art-wuxing-reading'));
 assert.ok(main.innerHTML.includes('art-solar-terms-reading'));
+assert.ok(main.innerHTML.includes('经筋专题'));
 
 // Bootstrap each changed page from its own script list, with no leaked modules.
-for (const html of ['index.html', 'culture.html', 'culture-wuxing.html']) {
+for (const html of ['index.html', 'posture.html', 'culture.html', 'culture-wuxing.html', 'culture-jingjin.html', 'culture-yingwei.html', 'culture-maps.html']) {
   const pageMain = new Host();
   const fresh = vm.createContext({ __M: {}, console, URLSearchParams, window: {}, document: {
     getElementById: () => pageMain,
@@ -129,8 +227,10 @@ for (const html of ['index.html', 'culture.html', 'culture-wuxing.html']) {
     if (['assets/js/boot.js', 'assets/js/shell.js', 'assets/js/page.js'].includes(file)) continue;
     vm.runInContext(read(file), fresh, { filename: file });
   }
-  const pageImages = html === 'culture-wuxing.html' ? pageMain.querySelector('[data-stage-photo]').innerHTML : pageMain.innerHTML;
-  assert.ok(pageImages.includes('<img'), `${html} renders local photographs`);
+  if (!['culture-jingjin.html', 'culture-yingwei.html', 'posture.html', 'culture-maps.html'].includes(html)) {
+    const pageImages = html === 'culture-wuxing.html' ? pageMain.querySelector('[data-stage-photo]').innerHTML : pageMain.innerHTML;
+    assert.ok(pageImages.includes('<img'), `${html} renders local photographs`);
+  }
   if (html === 'culture-wuxing.html') {
     const host = pageMain.querySelector('[data-diagram]');
     host.dispatch('click', nodeFor(host, { wuxing: 'shui' }));
@@ -138,7 +238,31 @@ for (const html of ['index.html', 'culture.html', 'culture-wuxing.html']) {
     assert.equal(panel.dataset.element, 'shui');
     assert.ok(pageMain.querySelector('[data-stage-photo]').innerHTML.includes('wuxing-shui.webp'));
   }
+  if (html === 'culture-jingjin.html') {
+    const markup = pageMain.querySelector('[data-jj-detail]').innerHTML;
+    assert.ok(markup.includes('足太阳之筋') || markup.includes('经筋'), 'jingjin detail renders');
+    assert.ok(pageMain.innerHTML.includes('两者是不同的模型，名称相似不代表同一对象'));
+    assert.ok(pageMain.innerHTML.includes('已核验'));
+    assert.ok(!/第\s*\d+\s*页/.test(pageMain.innerHTML), 'no page-number locators');
+    for (const pattern of bannedPatterns) {
+      assert.ok(!pattern.test(pageMain.innerHTML), `rendered jingjin page has banned wording ${pattern}`);
+    }
+  }
+  if (html === 'culture-yingwei.html') {
+    assert.ok(pageMain.innerHTML.includes('五十营换算器'));
+    assert.ok(pageMain.innerHTML.includes('一周十六丈二尺'));
+    assert.ok(pageMain.innerHTML.includes('不支持十二经配十二时辰'));
+  }
+  if (html === 'culture-maps.html') {
+    const maps = pageMain.innerHTML;
+    assert.ok(maps.includes('经筋') && maps.includes('肌筋膜经线') && maps.includes('经络'), 'maps page renders three models');
+    assert.ok(maps.includes('高度重合') && maps.includes('部分重合') && maps.includes('有些牵强'), 'three correspondence tiers');
+    assert.ok(maps.includes('页码待核对'), 'appendix page numbers stay unverified');
+    assert.ok(maps.includes('形态上相似，作者以此提出筋膜解释。'), 'publishable wording present');
+    assert.ok(!/第\s*\d+\s*页/.test(maps), 'maps page has no page-number locators');
+  }
 }
-console.log('PASS: JS syntax, repeated home interactions, keyboard focus, data references, culture search, restricted storage, culture hub rendering.');
-console.log('PASS: three independent HTML bootstraps and selected-element photograph updates.');
+console.log('PASS: JS syntax, single-paint home page, body-part navigation, keyboard focus, data references, culture search, restricted storage, culture hub rendering.');
+console.log('PASS: five independent HTML bootstraps and selected-element photograph updates.');
+console.log('PASS: jingjin data integrity, classic locator format, banned operation wording, viewed-posture storage and timer.');
 console.log('DOM stub only: browser layout, touch and animation feel still require visual verification.');

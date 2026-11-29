@@ -9,17 +9,22 @@
       regionId: "shoulder-neck",
       structureId: "st-levator",
       view: "back",
-      lineName: "前表线与后表线（教学观察）",
+      lineIds: ["sfl", "sbl"],
+      falsifier: "若换到舒适坐姿后，头相对胸廓的位置会自然变化，或多次轻柔活动后的转头感受没有一致变化，会削弱‘固定的前后侧张力差主导不适’的假设。单次无变化不能排除它，改善也不能证明病因。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 3 章 p82–106；第 4 章 p108–126", evidence: "hypothesis" },
+        { sourceId: "src-myofascial", locator: "第 1 章，印刷页 24、26；第 11 章，印刷页 266–268", evidence: "clinical", note: "作者以头颈前移说明闭锁延长与缩短，并提出骨骼相对位置的观察方法；本场景是教学假设，不是个体诊断。" },
+      ],
       observation: "从侧面看，耳的位置常常落在肩峰前方。这是静态线索，不是体态评分。",
       longSide: {
         regionId: "shoulder-neck",
         label: "颈后与上背",
-        note: "低头时颈后和上斜方肌一带常被拉着持续出力，所以酸多出现在这里。",
+        note: "低头时颈后与上背可能持续承担负荷，但酸痛的位置不能单独证明组织被拉长或某条线受限。",
       },
       shortSide: {
         regionId: "chest-back",
         label: "颈前与胸前",
-        note: "下巴前探时，颈前深层和胸前更容易少活动、处在偏短的位置。",
+        note: "头前移时，可把颈前与胸前的活动方式作为观察线索；不能仅凭外观判断深层肌肉是否缩短。",
       },
       order: [
         "先把书或屏幕抬高，缩短连续低头的时间。",
@@ -37,17 +42,22 @@
       regionId: "chest-back",
       structureId: "st-pec-major",
       view: "front",
-      lineName: "前表线与肩胛稳定（教学观察）",
+      lineIds: ["sfal", "dfal", "sfl"],
+      falsifier: "若前臂获得支撑后肩的位置自然改变，或轻柔胸前活动与抬臂感受之间没有可重复的关联，会削弱‘胸前短缩是主要限制’的假设。一次复测不能判定哪条线是病因。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 4 章 p108–126；第 7 章 p169–175", evidence: "hypothesis" },
+        { sourceId: "src-myofascial", locator: "第 7 章，印刷页 172；第 11 章，印刷页 272–274", evidence: "clinical", note: "作者讨论胸小肌与肩胛位置，并将两条臂前线及前表线用于肩部模式分析；属于观察与操作框架，不是圆肩疗效证据。" },
+      ],
       observation: "从侧面看，肩峰常常落在胸廓前方。含胸可以是暂时姿势，不等于损伤。",
       longSide: {
         regionId: "shoulder-neck",
         label: "上背与肩胛之间",
-        note: "含胸久了，上背常在被拉长的位置里持续出力，所以酸在后背。",
+        note: "含胸时，上背可能在较长的位置承担负荷；这是待复测的解释，不能仅凭酸痛判断。",
       },
       shortSide: {
         regionId: "chest-back",
         label: "胸前",
-        note: "胸前在这个姿势里更少被打开，适合作为先温和放松的一侧。",
+        note: "胸前活动减少可作为候选线索，先观察轻柔活动是否舒适，不默认每个人都需要拉伸。",
       },
       order: [
         "让屏幕上沿接近平视，前臂有地方搁。",
@@ -65,17 +75,22 @@
       regionId: "hip",
       structureId: "st-iliopsoas",
       view: "front",
-      lineName: "前表线与胸腰筋膜（教学观察）",
+      lineIds: ["dfl", "sfl", "sbl"],
+      falsifier: "若改变坐姿和髋部活动后，起坐时的腰部感受仍无一致变化，或不适与久坐时长并不对应，会削弱‘髋前持续短缩主导腰酸’的假设。不能据此确诊或排除腰部疾病，也不应继续加大刺激。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 3 章 p82–106；第 4 章 p108–126；第 9 章 p198–224", evidence: "hypothesis" },
+        { sourceId: "src-myofascial", locator: "第 10 章，印刷页 230、261；第 11 章，印刷页 268", evidence: "clinical", note: "作者讨论前深线与前后表线在动作中的参与，并记录重新观察后改换假设的个案；踢腿案例不能直接证明久坐腰酸的病因。" },
+      ],
       observation: "久坐时髋长时间屈曲。腰酸不等于骨盆已经“坏了”，更值得看你还能不能换一种坐和站的方式。",
       longSide: {
         regionId: "chest-back",
         label: "下背",
-        note: "塌着坐时，下背常在被拉着撑住上身的位置，所以酸在腰。",
+        note: "塌坐时下背可能承担持续负荷，但不能用腰酸反推组织长度或骨盆位置。",
       },
       shortSide: {
         regionId: "hip",
         label: "髋前",
-        note: "髋前在坐姿里长时间处于缩短位，起身时可以先给它一点活动。",
+        note: "坐姿使髋保持屈曲，但不等于髋前组织已经固定缩短；起身后可观察舒适活动的反应。",
       },
       order: [
         "每坐 40 到 60 分钟站起来走一分钟。",
@@ -93,12 +108,17 @@
       regionId: "shoulder-neck",
       structureId: "st-upper-trap",
       view: "back",
-      lineName: "侧线（教学观察，模型只分三个学习区）",
-      observation: "一侧肩更高，常常和单侧背包、托腮或跷腿有关。这组模型不能区分左右，只能提示邻近的学习区域。",
+      lineIds: ["ll", "sl"],
+      falsifier: "若放下背包、改变站位后肩高差自然变化，或肩高差与侧屈、转身的舒适度并不一致，会削弱‘固定的单侧短缩决定不适’的假设。外观不对称本身不能证明损伤，复测也不以完全对称为目标。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 5 章 p128–144；第 6 章 p146–165", evidence: "hypothesis" },
+        { sourceId: "src-myofascial", locator: "第 10 章，印刷页 262；第 11 章，印刷页 267、274", evidence: "clinical", note: "作者以体侧线和螺旋线描述侧向稳定与旋转，并强调相对位置及个体差异；这里仅借用观察框架。" },
+      ],
+      observation: "从正面或背面观察两侧肩峰相对胸廓的高度，并留意胸廓相对骨盆是否旋转。背包和坐姿是可记录的因素，不能直接认定为原因；模型不能区分左右。",
       longSide: {
         regionId: "chest-back",
         label: "躯干另一侧的拉长感",
-        note: "被拉长的一侧更容易又酸又累。只揉酸的那一侧，常常很快复发。",
+        note: "一侧拉长感可能伴随疲劳，但不能据此判断哪侧需要放松，也不能认定存在远端代偿。",
       },
       shortSide: {
         regionId: "shoulder-neck",
@@ -110,7 +130,7 @@
         "坐着时两脚都着地，少用同一侧跷腿。",
         "用缓慢的胸椎旋转感受两侧，不追求转得更响。",
       ],
-      check: "做完后看看两侧肩是否还差很多，并轻轻侧屈比较。",
+      check: "活动前后在相同站位观察肩峰相对胸廓的位置，并轻轻侧屈比较舒适度，不追求完全对称。",
       exerciseIds: ["ex-shoulder-roll", "ex-thoracic-rotation"],
     },
   ];
@@ -153,7 +173,7 @@
       name: "大腿前侧肌腹",
       why: "大腿前侧肌腹厚，适合作为低档放松的例子。避开膝盖骨和腹股沟。",
       mistake: "沿着骨头来回猛打，或每天在同一点打满 10 分钟。",
-      instead: "每处不超过 60 秒。同一处若用了较高强度，隔 48 小时再重复。",
+      instead: "不在痛点反复加压。48–72 小时仅是同部位高强度刺激的恢复参考，不限制舒适的日常轻活动。",
       exerciseId: "ex-hip-hinge",
     },
     {
@@ -225,8 +245,12 @@
       verdict: "warn",
       verdictLabel: "明确警告",
       claim: "按得越痛越有效，出淤青才算把粘连松开了。",
-      why: "筋膜和肌肉对快速、很大的力更容易出现微损伤和保护性收紧。疼痛不是到位的证据。",
-      instead: "停在还能平稳呼吸的牵拉里。做完用转头或抬手比较，而不是用淤青比较。",
+      why: "作者警告快速强拉的损伤风险，并举例说明压力可以产生剧烈但无用的疼痛。这些内容不能支持用疼痛或淤青判断‘粘连已松开’。",
+      instead: "采用舒适范围内的轻柔活动，比较前后的转头或抬手感受；出现刺痛、麻木或加重就停止。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 10 章 p226–230：训练原则", evidence: "clinical" },
+        { sourceId: "src-myofascial", locator: "第 1 章，印刷页 24；第 7 章，印刷页 172", evidence: "clinical", note: "原文分别讨论快速拉伸和胸小肌操作中误压肋骨膜的风险；不是筋膜枪疗效或淤青诊断的研究。" },
+      ],
     },
     {
       id: "rub-the-pain",
@@ -234,9 +258,16 @@
       verdict: "simplify",
       verdictLabel: "过度简化",
       claim: "脖子或上背酸，就该对着痛点使劲揉。",
-      why: "久坐低头时，后背常常是被拉长后还在出力的一侧。只处理酸的地方，两小时后很容易回来。",
-      instead: "先减少低头，轻柔打开胸前，再让肩胛做很小的后收。",
+      why: "作者建议同时观察局部与整体，而非只追逐痛点。远端张力只是候选解释，也不能反过来断定疼痛侧一定被拉长、必须改揉另一侧。",
+      instead: "先打断持续低头，尝试舒适的小幅活动，再用同一个转头动作复测；没有改善不靠加力解决。",
       articleId: "art-sore-back-returns",
+      crossLink: {
+        href: "culture-jingjin.html#jj-sayings",
+        label: "古人说“以痛为输”，是另一个问题",
+      },
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 1 章，印刷页 26；第 10 章，印刷页 261", evidence: "clinical", note: "作者的全身—局部—全身策略及改换假设的个案支持重新观察，不证明每个人都有同样的代偿链。" },
+      ],
     },
     {
       id: "knot",
@@ -244,8 +275,12 @@
       verdict: "weak",
       verdictLabel: "证据不足",
       claim: "摸到硬疙瘩，就是筋膜粘连或筋结。",
-      why: "手指下的硬感分不清肌肉、筋膜或其他组织，也不能据此给自己下结论。",
-      instead: "把它当成“这里已经连续工作很久”的信号，先打断久坐。",
+      why: "主观硬感不足以确定组织性质。形态观察、机制推测与个体诊断需要分开；所引章节没有建立‘摸到硬块就能诊断粘连’的标准。",
+      instead: "不要反复强压来验证。若硬块持续存在、变大或伴有明显不适，请由医务人员评估。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 3 章前的理论边界说明 p81；第 10 章 p226–230", evidence: "hypothesis" },
+        { sourceId: "src-yuanlin-fasciology", locator: "第 7 章：筋膜学基础研究", pdfPage: "116、169", verificationStatus: "pending", evidence: "hypothesis", note: "该章包含形态学观察、实验与仍待验证的机制；这里引用其证据边界，不将章节当作硬块诊断或松解疗效的直接证据。" },
+      ],
     },
     {
       id: "brace",
@@ -253,8 +288,11 @@
       verdict: "simplify",
       verdictLabel: "过度简化",
       claim: "背背佳或每天靠墙站半小时，就能治好圆肩。",
-      why: "外力把肩拉回去，并不等于你自己能在写字时保持。摘掉之后往往更累。",
-      instead: "抬高屏幕，做门框轻伸展和靠墙天使，幅度停在肩膀不耸的位置。",
+      why: "作者强调观察个人的动态关系，而非强行套进对称姿势。所引内容没有验证矫姿带或每天站墙半小时的疗效，也不能据此声称它们必然无效。",
+      instead: "调整屏幕和前臂支撑，尝试舒适的小幅抬臂，以日常活动是否更轻松来观察变化。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 11 章，印刷页 266–267、274", evidence: "clinical", note: "作者提出观察、策略与复评的框架，反对强加理想姿势；不包含上述产品和固定时长的疗效试验。" },
+      ],
     },
     {
       id: "roll-daily",
@@ -262,8 +300,11 @@
       verdict: "warn",
       verdictLabel: "明确警告",
       claim: "泡沫轴或筋膜枪每天滚同一个痛点 10 分钟，松得越久越好。",
-      why: "同一点反复高强度刺激，可能让局部更敏感，身体再在别处收紧来代偿。",
-      instead: "每处 30 到 60 秒。同一处较高强度的放松，隔 48 到 72 小时再做。",
+      why: "作者讨论过度操作的风险及高强度训练后的恢复。它们不能推出‘越久越好’，也没有给出所有泡沫轴、筋膜枪用法通用的秒数或恢复时间。",
+      instead: "避免在痛点持续加压。48–72 小时只作为同一部位高强度刺激后的恢复参考，须看个人反应；舒适的步行和轻柔活动可以每日进行，不受这一间隔限制。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 3 章，印刷页 94；第 10 章，印刷页 229–230，图 10.7", evidence: "clinical", note: "前者是过度操作的局部结构讨论，后者是高强度训练后胶原周转的作者口径；不是每日轻活动禁令，也不是器械使用的统一处方。" },
+      ],
     },
     {
       id: "chain-diagnosis",
@@ -271,8 +312,51 @@
       verdict: "boundary",
       verdictLabel: "科学边界",
       claim: "筋膜链图能查出我哪里堵住了。",
-      why: "肌筋膜经线是帮助看整体联动的教学假说，不是个人诊断，也不能证明某一处被堵住。",
-      instead: "用它决定先观察哪一侧，再用一个小动作复测，而不是当成检查报告。",
+      why: "肌筋膜经线提供观察整体联动的框架；作者明确保留验证不足的限定。形态相似或解剖连续不能自动证明个体症状的原因。",
+      instead: "用地图选择观察线索，再用舒适的小动作复测；改善或无变化都不能单独确诊或排除某种疾病。",
+      citations: [
+        { sourceId: "src-myofascial", locator: "第 3 章前的理论边界说明，印刷页 81", evidence: "hypothesis", note: "作者明确说明该理论尚未经过详细解剖或可靠科学评估的充分验证；引用的是模型边界。" },
+        { sourceId: "src-yuanlin-fasciology", locator: "第 7 章：筋膜学基础研究", pdfPage: "116、169", verificationStatus: "pending", evidence: "hypothesis", note: "经线形态比较保留缺乏公认差异尺度的限定，机制联系仍待实验验证，不能用于判断个人‘堵点’。" },
+      ],
+    },
+    {
+      id: "meridian-equals-fascia-chain",
+      tag: "map",
+      verdict: "boundary",
+      verdictLabel: "科学边界",
+      claim: "经络、经筋就是筋膜链。",
+      why: "《灵枢》经筋以“起、结、支”描述古代关系模型，不入脏腑，也不叙述现代意义上的力学传递；《解剖列车》经线按肌肉与筋膜的力传递组织，是另一套教学地图；《筋膜学》把经络与筋膜支架相联系，是单一作者的解释框架。三套材料描述的对象与方法不同，不能合并为同一结论。",
+      instead: "把两套模型并排读：一套用来问负荷与动作控制，一套用来读古代文献的结段次序；不逐条对号，也不互相充当证据。",
+      citations: [
+        { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三", evidence: "classic_text", verificationStatus: "pending" },
+        { sourceId: "src-myofascial", locator: "第 1 章：理论边界；第 3 章：经线总览", evidence: "hypothesis", verificationStatus: "pending" },
+        { sourceId: "src-yuanlin-fasciology", locator: "第 6 章：经络与筋膜支架的解释", evidence: "hypothesis", verificationStatus: "pending", note: "作者把经络与筋膜支架相联系，属于单一作者框架；与《灵枢》经筋原文并置，不合并为同一结论。" },
+      ],
+    },
+    {
+      id: "pain-point-is-lesion",
+      tag: "map",
+      verdict: "simplify",
+      verdictLabel: "过度简化",
+      claim: "按到最痛的点就是病灶，按开或扎开就好。",
+      why: "“以痛为输”在原文中回答的是取哪里，不回答工具、力度、时长或由谁来做。原文也没有讨论牵涉痛与代偿痛；痛处未必是病灶。",
+      instead: "先减少持续负荷，再做舒适范围内的小幅活动，用同一个动作前后复测；不加力，不用疼痛或淤青判断是否“松开”。出现麻木、无力或症状持续加重时停止并就医。",
+      citations: [
+        { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三", evidence: "classic_text", verificationStatus: "pending" },
+        { sourceId: "src-myofascial", locator: "第 10 章：训练原则与过度操作", evidence: "clinical", verificationStatus: "pending" },
+      ],
+    },
+    {
+      id: "meridian-hour-table",
+      tag: "map",
+      verdict: "weak",
+      verdictLabel: "证据不足",
+      claim: "十二时辰对应十二条经，几点练哪条最好。",
+      why: "《灵枢》的营卫时间材料以呼吸、昼夜与四时组织比例，没有给出“十二经配十二时辰”的对应表。把时辰表当成原书结论，属于后加配属。",
+      instead: "把时间线索用于观察作息与活动分布：白天多活动、夜间减少强刺激；不按分钟级时辰表安排训练或治疗。",
+      citations: [
+        { sourceId: "src-lingshu-sanjiazhu", locator: "卷第八·五十营第十五；卷第八·营卫生会第十八", evidence: "classic_text", verificationStatus: "pending", note: "只保留息—脉—刻—周的比例结构；原文日行分数有传抄歧异，不作绝对值公式。" },
+      ],
     },
   ];
 

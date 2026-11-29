@@ -8,7 +8,8 @@ const KEYS = {
   plan: `${STORAGE_PREFIX}plan`,
   records: `${STORAGE_PREFIX}records`,
   preferences: `${STORAGE_PREFIX}preferences`,
-  pendingExercise: `${STORAGE_PREFIX}pending-exercise`
+  pendingExercise: `${STORAGE_PREFIX}pending-exercise`,
+  viewedPostures: `${STORAGE_PREFIX}viewed-postures`
 };
 const memory = /* @__PURE__ */ new Map();
 const memoryStorage = {
@@ -202,6 +203,27 @@ const recordService = {
     return this.getAll().some((record) => record.sessionId === sessionId);
   }
 };
+const viewedService = {
+  get() {
+    if ("viewedPostures" in snapshotCache) return snapshotCache.viewedPostures;
+    const value = readEnvelope(KEYS.viewedPostures, [], isStringArray);
+    snapshotCache.viewedPostures = value;
+    return value;
+  },
+  has(id) {
+    return this.get().includes(id);
+  },
+  mark(id) {
+    if (typeof id !== "string" || !id) return false;
+    const current = this.get();
+    if (current.includes(id)) return false;
+    writeEnvelope(KEYS.viewedPostures, [...current, id]);
+    return true;
+  },
+  count() {
+    return this.get().length;
+  }
+};
 const pendingExerciseService = {
   get() {
     const value = getStorage().getItem(KEYS.pendingExercise);
@@ -232,5 +254,5 @@ const clearAllUserData = () => {
 const storageRecoveryHint = () => "\u672C\u5730\u6570\u636E\u5E26\u7248\u672C\u53F7\uFF1B\u5982\u679C\u67D0\u6761\u8BB0\u5F55\u635F\u574F\uFF0C\u7CFB\u7EDF\u4F1A\u8DF3\u8FC7\u5B83\u5E76\u4FDD\u7559\u5176\u4ED6\u53EF\u7528\u6570\u636E\u3002";
 const __testing = { readEnvelope, memoryStorage };
 
-  __M["services/storage"] = { KEYS, STORAGE_PREFIX, STORAGE_VERSION, __testing, bookmarkService, clearAllUserData, getStorage, pendingExerciseService, planService, preferencesService, recordService, storageRecoveryHint, subscribeStorage };
+  __M["services/storage"] = { KEYS, STORAGE_PREFIX, STORAGE_VERSION, __testing, bookmarkService, clearAllUserData, getStorage, pendingExerciseService, planService, preferencesService, recordService, storageRecoveryHint, subscribeStorage, viewedService };
 })();

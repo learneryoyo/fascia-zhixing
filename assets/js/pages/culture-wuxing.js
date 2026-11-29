@@ -2,7 +2,7 @@
 (function () {
   const { startPage, query, setTitle } = __M["page"];
   const { icon } = __M["icons"];
-  const { ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
+  const { ArchiveNotice, ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
   const { bindWuxingDiagram, wuxingDiagramMarkup } = __M["components/wuxing-diagram"];
   const { relationEdges, wuxingElements } = __M["data/culture"];
   const { articles } = __M["data/articles"];
@@ -278,11 +278,7 @@ function mount() {
   document.getElementById("main").innerHTML = `
     <div class="page wuxing-page">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="面包屑">
-          <span><a href="index.html">首页</a></span>
-          <span><span class="breadcrumbs__sep">/</span><a href="culture.html">东方动养</a></span>
-          <span><span class="breadcrumbs__sep">/</span><span aria-current="page">五行专题</span></span>
-        </nav>
+        ${ArchiveNotice({ label: "五行专题" })}
 
         <header class="wuxing-hero">
           <p class="eyebrow">五行 / FIVE PHASES</p>

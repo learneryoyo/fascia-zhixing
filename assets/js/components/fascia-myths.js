@@ -3,6 +3,7 @@
   const { icon } = __M["icons"];
   const { attr, esc } = __M["ui"];
   const { fasciaMyths, gunZones } = __M["data/posture"];
+  const { citationListMarkup } = __M["components/sources"];
 
   const LEVEL = {
     stop: { label: "禁止直接打", className: "gun-zone--stop" },
@@ -99,7 +100,7 @@
             ? `<a class="inline-link" href="exercise.html?id=${attr(zone.exerciseId)}">看对应的小动作${icon("ArrowRight", 14)}</a>`
             : ""
         }
-        <p class="gun-panel__dose">同一处建议不超过 60 秒。不追求酸爽。较高强度的同一处，隔 48 小时再重复。</p>
+        <p class="gun-panel__dose">短时、低强度，不追求酸爽；上述秒数是本站保守提示，不是原书统一剂量。48–72 小时仅作为同部位高强度刺激后的恢复参考，不限制舒适的日常轻活动。</p>
       </article>`;
   }
 
@@ -134,6 +135,10 @@
                     ? `<div class="myth-card__body">
                         <p>${esc(item.why)}</p>
                         <p><b>可以换成</b> ${esc(item.instead)}</p>
+                        <footer class="myth-card__sources">
+                          ${citationListMarkup(item.citations)}
+                          <p class="muted">书内观点与证据边界：临床假说、操作经验和机制解释不等于已证实的疗效指南。</p>
+                        </footer>
                         ${
                           item.articleId
                             ? `<a class="inline-link" href="article.html?id=${attr(item.articleId)}">读完整说明${icon("ArrowRight", 14)}</a>`

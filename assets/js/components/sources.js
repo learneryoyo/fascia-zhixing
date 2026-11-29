@@ -1,6 +1,6 @@
 /* components/sources —— 经典脚本版本（由 ES Module 转换，供 file:// 直接打开） */
 (function () {
-  const { licenseLabel, sources, verificationLabel } = __M["data/sources"];
+  const { evidenceLabel, licenseLabel, sources, verificationLabel } = __M["data/sources"];
   const { icon } = __M["icons"];
   const { attr, esc } = __M["ui"];
 
@@ -55,5 +55,20 @@ function sourceListMarkup(ids = []) {
   return `<div class="source-list">${items.map(sourceMetaMarkup).join("")}</div>`;
 }
 
-  __M["components/sources"] = { sourceMetaMarkup, sourceListMarkup };
+/** @param {object[]} citations */
+function citationListMarkup(citations = []) {
+  if (!Array.isArray(citations) || !citations.length) return "";
+  const items = citations.filter((citation) => citation && typeof citation === "object");
+  if (!items.length) return "";
+  return `<ul class="citation-list">${items.map((citation) => {
+    const source = sources.find((item) => item.id === citation.sourceId);
+    const evidence = evidenceLabel[citation.evidence] || "证据类型待标注";
+    return `<li><strong>${esc(source?.shortTitle || source?.title || (citation.evidence === "convention" ? "网站约定" : "来源待登记"))}</strong>
+      <span>${esc(citation.locator || "章节待补充")}</span>
+      <span class="evidence-chip evidence-chip--${attr(citation.evidence)}">${esc(evidence)}</span>
+      ${citation.verificationStatus ? badge(verificationLabel[citation.verificationStatus] || "待核验", "neutral") : ""}</li>`;
+  }).join("")}</ul>`;
+}
+
+  __M["components/sources"] = { sourceMetaMarkup, sourceListMarkup, citationListMarkup };
 })();

@@ -531,8 +531,342 @@ const articles = [
     ],
     misconceptions: ["“酸的地方就是堵住的地方”：酸也可以来自被拉长后的持续用力。", "“按到淤青才有效”：疼痛和淤青不是放松完成的标志。"],
     scope: ["适用于久坐后的一般酸胀，帮助学生理解先看两端。", "不用于诊断颈椎病、脊柱侧弯或神经损伤。", "演示内容，待专业审核；不构成医疗建议。"]
+  },
+  {
+    id: "art-fascia-three-definitions",
+    title: "“筋膜”到底指什么：三套说法别混用",
+    summary: "教材狭义、组织学广义与原林《筋膜学》的理论口径各指什么？先确定范围，再比较观点。",
+    regionIds: [], type: "概念", tags: ["筋膜", "定义", "两系统理论", "证据"], cultureTags: [],
+    readingMinutes: 4, difficulty: "入门", sourceIds: ["src-yuanlin-fasciology", "src-myofascial"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: ["同一个词在不同书里可能指不同范围。", "两系统理论是作者框架，不能写成已证实的人体分类。", "肌筋膜经线与经络对应不能互相充当证据。"],
+    sections: [
+      { id: "three-definitions", title: "三套口径分别包括什么", paragraphs: ["《筋膜学》第 2 章整理的教材狭义口径包括皮下浅筋膜与致密的深筋膜；其组织学广义口径把全部结缔组织纳入，包括疏松、致密、脂肪，以及骨、软骨、血液等。这里是在介绍本书如何划分术语，不代表所有现代研究都采用同一广义定义。", "原林的理论口径进一步限定为疏松结缔组织与脂肪组织，称为非特异性结缔组织。肌腱、韧带、骨等在这套框架中被归入功能系统。因此，问‘肌腱算不算筋膜’之前，需要先说明采用哪套口径。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 2 章：筋膜的定义与范围", evidence: "hypothesis", pdfPage: "37–41", verificationStatus: "pending" }] },
+      { id: "two-systems", title: "两系统理论是一种作者解释", paragraphs: ["作者把疏松与脂肪组织构成的支架称为支持与储备系统，把它支持和包绕的已分化功能细胞归为功能系统。这是组织分类与细胞供给的解释框架，不能直接当作已经验证的生理机制。", "作者用基底膜与‘类基底膜’描述两系统边界，但后者缺少可独立识别的组织学判据。关于干细胞来源、跨胚层分化与修复的推论仍需外部专业审校。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 2、4 章：两系统与分界", evidence: "hypothesis", pdfPage: "37、54", verificationStatus: "pending" }] },
+      { id: "compare-books", title: "与《解剖列车》怎样并读", paragraphs: ["《解剖列车》关注肌筋膜连续性、张力与跨关节传力；《筋膜学》关注作者提出的支持储备、细胞供给及经络解释。两书回答的问题不同，不能把其中的经线、经络和两系统当作同一概念。", "肌筋膜地图可以用来组织观察问题，但作者也说明其理论尚未经过充分的科学评估。地图上的连接不能单独确定疼痛来源。"], citations: [{ sourceId: "src-myofascial", locator: "简介：理论边界，印刷第 1–8 页", evidence: "hypothesis", pdfPage: "13–20", verificationStatus: "pending" }] }
+    ],
+    misconceptions: ["术语范围相同，不等于机制或疗效已经得到证明。", "‘支持与储备系统’是作者理论名称，不是可用于自我诊断的检查结果。"],
+    scope: ["供概念比较与阅读入门。", "演示内容，待专业审核；不构成医疗建议。"]
+  },
+  {
+    id: "art-fascia-layers",
+    title: "浅筋膜、深筋膜、肌外膜，分别在哪一层",
+    summary: "认识浅筋膜、深筋膜、肌外膜和肌间隔，同时标明《筋膜学》五类分法的术语差异。",
+    regionIds: [], type: "概念", tags: ["筋膜", "层次", "浅筋膜", "深筋膜", "肌外膜"], cultureTags: [],
+    readingMinutes: 4, difficulty: "入门", sourceIds: ["src-yuanlin-fasciology"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: ["层次名称要与出处一起读。", "肌肉、筋膜与神经血管相邻，按压不能准确分辨受力层。", "五类分法不是全身每处都有的五张独立薄膜。"],
+    sections: [
+      { id: "basic-layers", title: "先认识常见结构名称", paragraphs: ["按《筋膜学》第 2 章转述的教材口径，浅筋膜位于皮下，含疏松结缔组织与脂肪；深筋膜指较致密的筋膜层。肌外膜包绕整块肌肉，肌间隔分隔相邻肌群，不能仅因都带‘膜’字就当作同一层。", "这些名称描述位置与组织关系。局部紧、硬或压痛并不能告诉你是哪层出了问题，也不足以自行判断粘连。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 2 章：浅筋膜与深筋膜", evidence: "morphology", pdfPage: "37–38", verificationStatus: "pending" }] },
+      { id: "five-groups", title: "按本书第 6 章读五类筋膜", paragraphs: ["作者由浅入深列出五类：真皮乳头层疏松结缔组织；皮下疏松结缔组织；肌肉表面疏松结缔组织；肌间隔与肌间隙结缔组织；内脏器官门、被膜与内部间隔结缔组织。这是一套作者的分类，不是每个部位都能逐层剥出的五张膜。", "第 6 章把第三类肌肉表面疏松层称为‘深筋膜’，与第 2 章深筋膜为致密组织的说法不一致。这里保留层号和出处，不把这两处同名术语合并为确定结论。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 6 章：五类筋膜及第三类的命名", evidence: "morphology", pdfPage: 92, verificationStatus: "pending" }] },
+      { id: "layer-boundary", title: "层次知识能帮助理解什么", paragraphs: ["层次知识帮助读懂结构描述与来源差异。皮下组织、肌肉表面、肌间隙和器官支架的位置不同，但这不意味着按压越深越好，也不能从一个表面痛点推断内部器官状态。", "本站不据此提供针刺定位、深部按压或器官操作教程。身体模型与二维图示只用于概念定位，不能代表个人组织的真实层次与张力。"] }
+    ],
+    misconceptions: ["深筋膜并非在所有资料里都有同一用法。", "触摸到硬感不等于已找到某一层筋膜的病变。"],
+    scope: ["用于学习层次名称与作者分类差异。", "演示内容，待专业审核；不用于诊断或侵入性操作。"]
+  },
+  {
+    id: "art-move-over-release",
+    title: "为什么“动起来”比“松开”更值得坚持",
+    summary: "把活动目标、负荷、恢复与反馈放在一起看，分清书中训练观点与网站演示安排。",
+    regionIds: [], type: "概念", tags: ["筋膜", "活动", "负荷", "剂量", "恢复"], cultureTags: [],
+    readingMinutes: 4, difficulty: "入门", sourceIds: ["src-myofascial", "src-yuanlin-fasciology"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: ["短暂放松感不能证明组织已经被重塑。", "训练剂量包括强度、时长、频率与恢复。", "不把储备耗竭理论转成运动抗衰承诺。"],
+    sections: [
+      { id: "movement-goal", title: "先问希望更容易完成什么活动", paragraphs: ["与其把按得更痛作为目标，可以先观察抬手、转身或步行是否更舒适、可控。短暂的放松感可以记录，但它不能证明粘连被拉开，也不能确认某条经线就是病因。", "《解剖列车》第 10 章提出规律、可承受、多角度的负荷与本体感觉训练思路。这是作者训练框架的导读，具体效果与适用条件仍需专业评估。"], citations: [{ sourceId: "src-myofascial", locator: "第 10 章：训练原则，印刷第 226–230 页", evidence: "clinical", pdfPage: "238–242", verificationStatus: "pending" }] },
+      { id: "dose", title: "剂量包含恢复，不只是多做几次", paragraphs: ["轻柔日常活动与同部位大强度训练不能采用同一恢复安排。书中讨论的 48–72 小时恢复窗口针对较大刺激，是作者引用的训练口径，不能作为人人适用的倒计时，也不能解读为到了时间就可以忍痛继续。", "本站演示若给出秒数、组数或次数，这些属于网站约定，须单独接受专业审核；不能说是《筋膜学》给出的处方。可以记录动作舒适度、自然呼吸与次日反应，是否增加负荷应结合实际恢复。"], citations: [{ sourceId: "src-myofascial", locator: "第 10 章：负荷与恢复，印刷第 229–230 页", evidence: "clinical", pdfPage: "241–242", verificationStatus: "pending" }, { sourceId: null, locator: "本站演示安排：秒数、组数与次数均待专业审核", evidence: "convention" }] },
+      { id: "no-antiaging", title: "活动体验不能换算为抗衰效果", paragraphs: ["《筋膜学》把衰老与支持储备耗竭联系起来，这是作者理论解释。书中的动物干细胞实验也不能证明日常拉伸、滚压或某种食品能增加人体干细胞储备、延缓衰老。", "本篇不承诺抗衰、逆龄或重建筋膜。出现明显疼痛、麻木、无力或症状持续加重时，应停止活动并寻求专业建议；急性损伤与康复训练需要个体评估。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 3、8 章：衰老与储备的解释", evidence: "hypothesis", verificationStatus: "pending" }, { sourceId: "src-yuanlin-fasciology", locator: "第 7 章：动物干细胞实验", evidence: "animal", verificationStatus: "pending" }] }
+    ],
+    misconceptions: ["越痛、越久不等于越有效。", "训练恢复时间不能当作疗效保证。", "活动更舒服不证明干细胞储备增加。"],
+    scope: ["用于理解一般负荷与恢复概念，不提供个人训练处方。", "演示内容，待专业审核；不构成医疗建议。"]
+  },
+  {
+    id: "art-check-a-fascia-claim",
+    title: "一句筋膜说法能不能信：四个问题",
+    summary: "从数据类型、对照、结论措辞与缺失证据入手，用燕窝例子理解理论解释与疗效证明的距离。",
+    regionIds: [], type: "概念", tags: ["筋膜", "证据", "核查", "燕窝", "作者推测"], cultureTags: [],
+    readingMinutes: 4, difficulty: "入门", sourceIds: ["src-yuanlin-fasciology"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: ["形态学观察、动物实验、作者经验和推测支持不同范围的判断。", "有机制解释，不等于有人体疗效证据。", "单本书的归纳不等于系统综述。"],
+    sections: [
+      { id: "four-questions", title: "四个问题，把主张拆开看", paragraphs: ["第一，数据是什么类型？来自影像、尸体观察、动物模型、人体研究，还是纯粹推论？例如结构位置相似，只能支持形态比较，不能直接证明功能相同。", "第二，有没有对照？比较对象是否合适，阴性结果是否也被报告？只展示一个人的前后变化，不能排除自然变化与其他因素。", "第三，原文用了什么强度的词？‘可能’‘相似’和‘尚需验证’，不能转述为‘证明’‘相同’或‘有效’。", "第四，还缺什么证据？把人群、干预、比较与结局写清，再看是否缺少人体终点、盲法或独立重复，而不是用另一个机制故事填补空缺。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 7 章：形态比较与尚待实验证实的解释", evidence: "morphology", pdfPage: "116、169", verificationStatus: "pending" }, { sourceId: null, locator: "本站阅读方法：四问整理", evidence: "convention" }] },
+      { id: "birds-nest", title: "燕窝例子：解释得通不等于有效", paragraphs: ["《筋膜学》第 8 章尝试从细胞外基质、纤维、细胞以及结构与器官等层次解释燕窝。作者同时指出，不应过分强调其功效，也不认为它具备特异性生物学功效。这里转述的是作者分析，不是本站完成了食品功效研究。", "这个例子说明：能在一个理论里讲出营养或组织机制，仍不等于已有对照人体研究证明美容、抗衰或疾病疗效。它不能变成购买建议，也不能用来证明‘吃燕窝补筋膜’。"], citations: [{ sourceId: "src-yuanlin-fasciology", locator: "第 8 章：燕窝的理论分析与功效限定", evidence: "hypothesis", pdfPage: 200, verificationStatus: "pending" }] },
+      { id: "evidence-boundaries", title: "标签告诉你依据是什么", paragraphs: ["形态学观察描述结构；动物实验只适用于相应模型与指标；作者临床经验反映实践观察，不能替代受控研究；作者推测表示尚待检验的解释；网站约定表示编辑或演示安排，完全不是实验依据。标签是证据类型，不是把所有研究排成高低的一张评分表。", "这篇文章以 2011 年《筋膜学》为单一来源进行阅读练习，未完成后续文献的系统检索。扫描文本中错行的实验表格数值不用于本文；缺少的信息保持待核验。"] }
+    ],
+    misconceptions: ["书里写了机制，不代表已经证实临床效果。", "动物结果不能直接换成人体获益。", "来源页码核对通过，不等于其主张通过专业审核。"],
+    scope: ["用于基础证据阅读，不替代系统综述与医学判断。", "演示内容，待专业审核；不构成医疗或食品功效建议。"]
+  },
+  {
+    id: "art-jingjin-reading",
+    title: "经筋是什么：一套与肌筋膜经线不同的模型",
+    summary: "从“起、结、支、病”读十二经筋，分清它与《解剖列车》肌筋膜经线各自描述的对象。",
+    regionIds: [], type: "概念", tags: ["经筋", "灵枢", "肌筋膜经线", "模型边界"],
+    cultureTags: ["jingjin"], readingMinutes: 6, difficulty: "入门",
+    sourceIds: ["src-lingshu-sanjiazhu", "src-myofascial"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: [
+      "十二经筋以“起、结、支”描述四肢至头面的筋性联系，不入脏腑。",
+      "《解剖列车》经线以肌肉、筋膜与骨性附着点组织力传递，是另一套教学地图。",
+      "两套模型可以并排读，不能逐条对号，也不能互相充当证据。",
+    ],
+    sections: [
+      {
+        id: "template",
+        title: "十二经筋怎么组织",
+        paragraphs: [
+          "《灵枢·经筋》对每条经筋的叙述次序相近：起于四肢指爪，盛于辅骨，结于肘腕、膝关，联于肌肉，上于颈项，终于头面。所谓“结”，是原文用来标记筋汇聚、转折或附着的位置，不等同现代解剖学里的一个具体附着点。",
+          "张介宾注说“筋会于节”，并把手足三阳之筋多称刚筋、手足三阴之筋多称柔筋。这些是注家的整理语言，阅读时仍要与经文分开。经筋条目列“其病”，次序基本跟着“结”的次序走；这是原文的组织方式，不是现代症状归类工具。",
+        ],
+        citations: [
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三", evidence: "classic_text", verificationStatus: "pending" },
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三（张介宾注）", evidence: "commentary", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "compare",
+        title: "与肌筋膜经线并排看",
+        paragraphs: [
+          "《解剖列车》的肌筋膜经线，用肌肉、筋膜与骨性附着点组织跨关节的力传递路线，服务动作观察与手法治疗的教学。作者在书中说明，这套理论尚未经过充分的科学验证，经线图不能用来判断个体哪里“堵住”。",
+          "《灵枢》经筋则以“结”描述古代身体关系，重点在四肢、关节、颈项与头面之间的联系，不入脏腑，也不讨论现代意义上的张力传递。两者都带“经”字，但描述对象、方法与本来的用途不同。",
+          "并排阅读的价值在于提出问题：同一处不适，现代地图会问负荷与动作控制，古籍会问哪一段“结”的次序被打乱。两种问法都只是候选解释，不能互相证明。",
+        ],
+        citations: [
+          { sourceId: "src-myofascial", locator: "第 1 章：理论边界；第 3 章：经线总览", evidence: "hypothesis", verificationStatus: "pending" },
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三", evidence: "classic_text", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "boundary",
+        title: "常见误区",
+        paragraphs: [
+          "第一个误区是把经筋直接叫作“古代筋膜链”。经筋确实描述筋性联系，但原文没有现代筋膜、肌梭或力线的概念；把它翻译成筋膜链，会抹掉两套模型各自的问题。",
+          "第二个误区是把“维筋相交”推广到所有对侧症状。原文只对特定的左右交叉条目这样说，不能拿来解释所有左侧痛、右侧紧。",
+          "第三个误区是拿经筋条目自我诊断。条目描述的是古代模型中的“其病”，不是现代疾病分类，也不能替代检查。",
+        ],
+      },
+      {
+        id: "use",
+        title: "在站内怎样继续读",
+        paragraphs: [
+          "经筋专题页按手足三阳、三阴列出十二条目，每条都带经文、校勘与注家的分层引文。读条目时，先看“结”的次序，再看“其病”如何跟着走，最后看注家在哪里补充或分歧。",
+          "如果从体态问题进入，可以先读《解剖列车》的经线说明，再回到经筋专题对照。两页各自保留边界提示，不提供跨模型的诊断换算。",
+        ],
+      },
+      {
+        id: "sources",
+        title: "来源",
+        paragraphs: [
+          "本篇为演示内容，待专业审核。古籍引文据《灵枢三家注》卷第七·经筋第十三，定位按“卷·篇”，无印刷页码；《解剖列车》部分仅作模型对照，不引用未核对的页码。",
+        ],
+      },
+    ],
+    misconceptions: [
+      "“经筋就是筋膜链”：两套模型的描述对象与方法不同。",
+      "“左右交叉可以解释所有对侧症状”：原文只对特定条目这样说。",
+    ],
+    scope: ["用于模型对照与文献入门。", "不用于诊断、归经工具或操作指导；演示内容，待专业审核。"],
+  },
+  {
+    id: "art-yitong-weishu",
+    title: "“以痛为输”说的是什么：位置，而不是做法",
+    summary: "解释“取痛处而不依穴表”的文献含义，并分清适应证、禁忌与本站不提供的内容。",
+    regionIds: [], type: "概念", tags: ["经筋", "以痛为输", "寒急", "热纵"],
+    cultureTags: ["jingjin"], readingMinutes: 4, difficulty: "入门",
+    sourceIds: ["src-lingshu-sanjiazhu"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: [
+      "“以痛为输”回答的是取哪里，不回答用什么工具、做多久。",
+      "原文把燔针限定在寒急；热则筋纵不收，明确说无用燔针。",
+      "痛处未必是病灶；本站只解释文献，不提供操作步骤。",
+    ],
+    sections: [
+      {
+        id: "what",
+        title: "先看这句话在回答什么",
+        paragraphs: [
+          "《灵枢·经筋》在每条经筋的“其病”之后，常写“治在燔针劫刺，以知为数，以痛为腧”。其中“以痛为腧”说的是取痛处作为施治位置，不依固定的穴表；它并没有说明工具、力度、时长或由谁来做。",
+          "杨上善注解释这样取的理由与“筋中无空”有关。这是注家的理解，可以帮助读懂原文为什么强调痛处，但不能把它扩展成“按到最痛的点就是病灶”。",
+        ],
+        citations: [
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三", evidence: "classic_text", verificationStatus: "pending" },
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第七·经筋第十三（杨上善注）", evidence: "commentary", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "cold-hot",
+        title: "寒急与热纵：适应证写在原文里",
+        paragraphs: [
+          "经筋篇末总论说：寒则反折筋急，热则筋弛纵不收。紧接着说“焠刺者，刺寒急也；热则筋纵不收，无用燔针”。也就是说，原文自己给出了限制：燔针针对寒急，热证不用。",
+          "这条限制对阅读很重要。它提醒我们，古籍中的治法不是对所有情况通用的“通则”，而是带条件的。站内呈现这些条件，是为了读懂原文，不是给读者一份可执行的方案。",
+        ],
+      },
+      {
+        id: "no-operation",
+        title: "本站写到哪一步为止",
+        paragraphs: [
+          "经筋专题只转述原文提到哪些治法、适用于什么条件、在哪些情况下明确不用。页面不写针具选择、操作步骤、力度、时长或自行处理的方法。专业操作，本站不提供步骤。",
+          "同样，“以痛为输”不能被改写成“哪里痛就按哪里、越痛越有效”。痛处可能是牵涉痛、代偿性紧张或保护性收缩，单凭位置无法判断组织性质。",
+        ],
+      },
+      {
+        id: "retest",
+        title: "可以自己做的只有观察",
+        paragraphs: [
+          "如果想验证一个日常动作是否值得继续，可以用同一个动作前后各做一次比较：动作是否更顺、呼吸是否自然、第二天是否更容易回到日常活动。单次变化不能判断病因，也不代表组织被永久改变。",
+          "出现突发剧烈头痛、胸痛、呼吸困难、进行性无力或麻木、意识改变、发热不退、出血不止、少尿或急腹症时，应停止自我观察并及时就医。",
+        ],
+      },
+      {
+        id: "sources",
+        title: "来源",
+        paragraphs: [
+          "本篇为演示内容，待专业审核。引文与转述据《灵枢三家注》卷第七·经筋第十三；不提供全文预览、下载或操作指导。",
+        ],
+      },
+    ],
+    misconceptions: [
+      "“以痛为输”等于“按到最痛的点就是病灶”。",
+      "“燔针”可以用于所有筋的问题：原文明确说热则不用。",
+    ],
+    scope: ["用于解释文献中的位置选择与适应条件。", "不提供针刺、火针、燔针或放血的操作内容；演示内容，待专业审核。"],
+  },
+  {
+    id: "art-three-commentaries",
+    title: "三家注怎么读：经文、校勘与注家的分层",
+    summary: "用三个实例说明层级标签、分歧类型与“是否影响操作”的判断，避免把注家的话写成经文。",
+    regionIds: [], type: "研究解读", tags: ["灵枢", "三家注", "校勘", "马莳", "杨上善", "张介宾"],
+    cultureTags: ["jingjin"], readingMinutes: 6, difficulty: "进阶",
+    sourceIds: ["src-lingshu-sanjiazhu"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: [
+      "先标层级：经文、校勘、马莳注、杨上善注、张介宾注。",
+      "再分分歧类型：字词、名物、体系、取象、数值、残缺。",
+      "最后判断是否改变操作；改变操作的分歧必须并列呈现。",
+    ],
+    sections: [
+      {
+        id: "layers",
+        title: "三层，不是一句话",
+        paragraphs: [
+          "《灵枢三家注》把经文、校勘与三家注并置。经文是底本正文；校勘记录《太素》等传本的异文；马莳、杨上善、张介宾的注则各自解释。三者性质不同，引用时要带层级标签。",
+          "最常见的错误，是把注家的发挥写成“《灵枢》曰”。注家可以补充名物、解释句读、提出不同读法，但这些都不是经文原句。站内的引文块因此把层级放在最前，并标出核验状态。",
+        ],
+      },
+      {
+        id: "steps",
+        title: "对读的三个步骤",
+        paragraphs: [
+          "第一步，确定这句话属于哪一层。是经文、校勘，还是某一家注？如果同一句有异文，先并列，不急着选一个。",
+          "第二步，判断分歧属于哪一类：字词、名物、体系、取象、数值或文本残缺。体系差异常常无法用“谁抄错了”解决；数值差异则要检查传本与计算基准。",
+          "第三步，看它是否改变操作。若只是篇名训诂，影响理解；若涉及取穴、刺法或剂量，就必须并列呈现，并明确本站不提供操作。",
+        ],
+      },
+      {
+        id: "case",
+        title: "三个实例",
+        paragraphs: [
+          "“卫出于下焦”一条，经文说下焦，杨上善注读作上焦，张介宾从下焦解释。这属于体系差异，不是简单的讹字；它改变“卫气从哪里升”的叙述，但不改变昼行阳、夜行阴各二十五周的运行描述。",
+          "《阴阳清浊》中有一句涉及“刺阴 / 刺阳”与深浅久疾的经文，《太素》两字互乙，马莳与杨上善的读法方向相反。这类分歧会改变操作表述，站内只展示读法不同，不给出任何步骤。",
+          "“官针”一条，马莳读“官”为“任”，张介宾读为“法、公”。这是名物训诂，影响对篇名的理解，不影响操作。",
+        ],
+      },
+      {
+        id: "limits",
+        title: "本书的删节与边界",
+        paragraphs: [
+          "本书三家注经过编者重排与删节，不等于三家原书全貌。引用时只能说明“本书所收注文这样说”，不能扩写成“三家原书都这样说”。",
+          "站内只放短句引文，不提供全文预览或下载。来源登记为需授权；若要扩大引用范围，需要另行确认授权。",
+        ],
+      },
+      {
+        id: "sources",
+        title: "来源",
+        paragraphs: [
+          "本篇为演示内容，待专业审核。引文与定位据《灵枢三家注》相应卷·篇；三家注对读案例见经筋专题页。",
+        ],
+      },
+    ],
+    misconceptions: [
+      "“注家的话就是经文”：层级必须分开。",
+      "“三家不一致，必有一家错”：体系差异可以先并列。",
+    ],
+    scope: ["用于古籍阅读方法与层级标注。", "不裁决三家优劣，不提供操作步骤；演示内容，待专业审核。"],
+  },
+  {
+    id: "art-yingwei-clocks",
+    title: "营卫三只钟：呼吸、昼夜与四时",
+    summary: "把营气、卫气与四时拆成三套计时，理解五十营的比例结构，并看清哪些数字不能当公式。",
+    regionIds: [], type: "研究解读", tags: ["营卫", "五十营", "卫气", "时间模型", "灵枢"],
+    cultureTags: ["yingwei"], readingMinutes: 5, difficulty: "入门",
+    sourceIds: ["src-lingshu-sanjiazhu"], exerciseIds: [],
+    reviewStatus: "demo_pending_review", updatedAt: "2026-11-28",
+    keyPoints: [
+      "营气以呼吸计，卫气以昼夜计，四时以季节计，三套比例不合并。",
+      "五十营保留息—脉—刻—周的比例，绝对值受传抄歧异影响。",
+      "不支持“十二经配十二时辰”，也不据此安排个体化训练时间。",
+    ],
+    sections: [
+      {
+        id: "three-clocks",
+        title: "三套计时，三种问题",
+        paragraphs: [
+          "营气钟回答“一呼一吸之间，脉行多远”。原文以“一息六寸”为基准，二百七十息一周，五十周为一昼夜的模型值。",
+          "卫气钟回答“白天与夜里，卫气各走多少周”。原文说平旦卫气出于目，昼行三阳二十五周，夜行阴二十五周；这是运行描述，不是精确到分钟的时刻表。",
+          "四时钟回答“季节变化如何组织身体活动”。四时气与脏腑、刺法层次相连，本站只把它作为阅读季节变化的粗时间窗。",
+        ],
+        citations: [
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第八·五十营第十五", evidence: "classic_text", verificationStatus: "pending" },
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第八·营卫生会第十八", evidence: "classic_text", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "fifty",
+        title: "五十营的比例怎么读",
+        paragraphs: [
+          "按本书基准：一息六寸，一周十六丈二尺（一百六十二尺），一周约二百七十息，一周对应水下二刻；五十周约一万三千五百息、水下百刻、脉行八百一十丈。",
+          "这些数字彼此闭合，所以可以作为比例结构复算。它们描述的是古代模型里的息、脉、刻、周关系，不是现代生理测量值，也不能换算成每个人的训练时长。",
+        ],
+        citations: [
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第八·五十营第十五", evidence: "classic_text", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "copies",
+        title: "哪些数字不能当公式",
+        paragraphs: [
+          "原文的“日行几分”在传本与注家之间有出入，三家注对此有校正。本站只保留比例，不把“日行二分”一类绝对值写成通用公式，也不据它倒推某个时刻气血在哪条经。",
+          "阅读时可以把原文数字、注家校语与自己的换算分开记。遇到数值冲突，先并列，再判断它是否改变操作；很多冲突只影响叙述，不影响整体结构。",
+        ],
+        citations: [
+          { sourceId: "src-lingshu-sanjiazhu", locator: "卷第八·五十营第十五（张介宾、马莳注）", evidence: "commentary", verificationStatus: "pending" },
+        ],
+      },
+      {
+        id: "no-hour-table",
+        title: "不支持十二经配十二时辰",
+        paragraphs: [
+          "把十二经分配给十二时辰，是后世流行的配属表。本页所据的营卫材料以呼吸、昼夜与四时组织比例，没有给出这张对应表。",
+          "因此，站内不提供“几点练哪条经最好”的时间处方，也不据时辰判断脏腑强弱。需要安排活动时，仍以作息、负荷、恢复与实际感受为依据。",
+        ],
+      },
+      {
+        id: "sources",
+        title: "来源",
+        paragraphs: [
+          "本篇为演示内容，待专业审核。引文与数字据《灵枢三家注》卷第八·五十营第十五、营卫生会第十八；定位按“卷·篇”，无印刷页码。换算器基准在营卫三只钟页面公开，读者可独立复算。",
+        ],
+      },
+    ],
+    misconceptions: [
+      "“五十营的绝对值可以当公式”：原文日行分数有传抄歧异。",
+      "“十二经配十二时辰是《灵枢》原文”：本页所据材料没有这张表。",
+    ],
+    scope: ["用于理解传统时间模型的比例结构。", "不提供个体化训练时间或治疗时辰建议；演示内容，待专业审核。"],
   }
 ];
+for (const article of articles.filter(item => ["art-fascia-three-definitions", "art-fascia-layers", "art-move-over-release", "art-check-a-fascia-claim", "art-jingjin-reading", "art-yitong-weishu", "art-three-commentaries", "art-yingwei-clocks"].includes(item.id))) {
+  article.citations = article.sections.flatMap(section => section.citations || []);
+}
 const articleById = (id) => articles.find((a) => a.id === id);
 const articlesByRegion = (regionId) => articles.filter((a) => a.regionIds.includes(regionId));
 

@@ -2,7 +2,7 @@
 (function () {
   const { startPage, setTitle } = __M["page"];
   const { icon } = __M["icons"];
-  const { ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
+  const { ArchiveNotice, ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
   const { yinyangConcepts, yinyangPairs } = __M["data/culture"];
   const { claimScopeLabel, claimTypeLabel, sourceById } = __M["data/sources"];
 
@@ -281,11 +281,7 @@ function mount() {
   document.getElementById("main").innerHTML = `
     <div class="page yinyang-page">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="面包屑">
-          <span><a href="index.html">首页</a></span>
-          <span><span class="breadcrumbs__sep">/</span><a href="culture.html">东方动养</a></span>
-          <span><span class="breadcrumbs__sep">/</span><span aria-current="page">阴阳专题</span></span>
-        </nav>
+        ${ArchiveNotice({ label: "阴阳深读" })}
         ${heroMarkup()}
         ${conceptsMarkup()}
         ${compareMarkup()}

@@ -382,7 +382,9 @@ const cultureTags = [
   { id: "tag-wuxing", label: "\u4E94\u884C", to: "/culture/wuxing" },
   { id: "tag-yinyang", label: "\u9634\u9633", to: "/culture/yinyang" },
   { id: "tag-seasons", label: "\u56DB\u65F6\u4E0E\u8282\u6C14", to: "/culture/seasons" },
-  { id: "tag-daoyin", label: "\u4F20\u7EDF\u5BFC\u5F15", to: "/culture/daoyin" }
+  { id: "tag-daoyin", label: "\u4F20\u7EDF\u5BFC\u5F15", to: "/culture/daoyin" },
+  { id: "tag-jingjin", label: "\u7ECF\u7B4B", to: "/culture/jingjin" },
+  { id: "tag-yingwei", label: "\u8425\u536B\u65F6\u95F4", to: "/culture/yingwei" }
 ];
 
   __M["data/culture"] = { cultureTags, edgesByType, practiceById, practiceVersions, relationEdges, seasonById, seasonTopics, solarTerms, wuxingById, wuxingElements, yinyangConcepts, yinyangPairs };

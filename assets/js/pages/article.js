@@ -3,7 +3,7 @@
   const { startPage, query } = __M["page"];
   const { icon } = __M["icons"];
   const { articleDiagramMarkup } = __M["components/article-diagram"];
-  const { sourceListMarkup } = __M["components/sources"];
+  const { sourceListMarkup, citationListMarkup } = __M["components/sources"];
   const { attr, esc, announce } = __M["ui"];
   const { articleById, articles, regionName, sourceById } = __M["data/index"];
   const { exerciseById, exerciseDuration } = __M["data/exercises"];
@@ -187,6 +187,7 @@ function mount() {
               <h2>来源</h2>
               ${(sourcesSection?.paragraphs ?? []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
               ${sourceListMarkup(article.sourceIds)}
+              ${citationListMarkup(article.citations || [])}
               <div class="source-permission">
                 <p>来源字段未知时保持空白，不自动编造。当前页面展示的是书目元数据，尚不提供未授权全文。</p>
               </div>

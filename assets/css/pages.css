@@ -184,6 +184,77 @@
   user-select: none;
 }
 
+/* 画布宿主：海报图垫在下面，模型就绪后淡出；WebGL 不可用时海报即最终画面。 */
+.body-map__stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.body-map__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+/* 只有模型真正画出来才淡出海报；加载失败时海报就是最终画面 */
+.body-map[data-body-load="ready"] .body-map__poster {
+  opacity: 0;
+}
+
+/* 没有海报又没有模型时，用一句话说明，而不是画一个假的椭球人体 */
+.body-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 32px;
+  color: var(--stage-line);
+  font-size: 13px;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.body-map__loading {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  margin: 0;
+  color: var(--stage-line);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.body-map[data-body-load="ready"] .body-map__loading,
+.body-map[data-body-load="failed"] .body-map__loading,
+.body-map[data-body-load="nogl"] .body-map__loading {
+  display: none;
+}
+
+/* 没有模型可拖时，"拖动旋转"这类提示只会误导（nogl 的提示本身就是 .body-map__hint，不能一起藏） */
+.body-map[data-body-load="failed"] .body-map__hint {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body-map__poster {
+    transition: none;
+  }
+}
+
 .body-map__canvas.is-dragging,
 .body-map__canvas:active {
   cursor: grabbing;
@@ -468,6 +539,18 @@
   margin-top: 12px;
   color: var(--faint);
   font-size: 13.5px;
+}
+
+.hero-product__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.hero-product__foot a:hover {
+  color: var(--primary-deep);
 }
 
 /* ---------- 01 region explorer ---------- */
@@ -1928,8 +2011,10 @@ a.culture-trio__card:hover {
 }
 
 .explore-panel__body {
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
+  /* 不能设 min-height:0：面板限高时正文会被压到内容高度以下，
+     内容溢出到固定页脚上面（“来源待核验”卡片被页脚压住）。让面板整体滚动。 */
+  min-height: auto;
 }
 
 .explore-panel__section {
@@ -3215,7 +3300,7 @@ a.culture-trio__card:hover {
 .article-aside__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
   margin-top: 10px;
 }
 
@@ -3844,4 +3929,79 @@ a.culture-trio__card:hover {
   .scene-picks { grid-template-columns: 1fr; }
   .scene-picks { display: grid; }
   .explore-stage__tools .segmented button { min-height: 44px; }
+}
+
+/* 经线图谱与跨页面出处 */
+.lines-postures { margin: var(--space-4) 0; }
+.lines-postures h2 { font-size: 18px; }
+.lines-posture-buttons { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0; }
+.lines-posture-buttons [aria-pressed="true"] { background: var(--tint); border-color: var(--primary); }
+.lines-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.lines-nav { position: sticky; top: calc(var(--header-h) + var(--space-2)); max-height: calc(100vh - var(--header-h) - var(--space-4)); overflow-y: auto; }
+.lines-nav-group { margin-bottom: var(--space-2); }
+.lines-nav-group h2 { color: var(--muted); font-size: 12px; margin: var(--space-1); }
+.lines-nav-item { display: flex; align-items: center; gap: var(--space-1); width: 100%; min-height: 44px; padding: var(--space-1); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--ink-soft); text-align: left; font: inherit; font-size: 14px; cursor: pointer; }
+.lines-nav-item .mono { width: 42px; font-size: 12px; }
+.lines-nav-item small { margin-left: auto; font-size: 12px; color: var(--muted); }
+.lines-nav-item.is-related { border-color: var(--border-strong); }
+.lines-nav-item.is-active { background: var(--tint); color: var(--primary-deep); font-weight: 600; }
+.line-detail { min-width: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow-wrap: anywhere; }
+.line-detail h2 { font-size: 28px; margin-top: var(--space-1); }
+.line-detail h3 { font-size: 18px; margin-bottom: var(--space-2); }
+.line-detail h4 { font-size: 16px; }
+.line-detail section { margin: var(--space-4) 0; }
+.line-detail p, .line-detail li { font-size: 15px; line-height: 1.85; }
+.line-detail ul { padding-left: 1.4em; }
+.line-summary { margin: var(--space-2) 0 var(--space-3); }
+.line-atlas { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.line-atlas-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.line-atlas-toolbar h3 { margin: 0; }
+.line-detail .line-atlas-legend, .line-detail .line-atlas-note, .line-detail .line-atlas-credit { font-size: 13px; line-height: 1.8; color: var(--muted); }
+.line-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.line-figures--single { grid-template-columns: minmax(0, 340px); justify-content: center; }
+.line-figure { min-width: 0; margin: 0; text-align: center; }
+.line-figure svg { display: block; width: 100%; height: auto; max-height: 620px; }
+.line-figure figcaption { margin: var(--space-1) 0; font-size: 14px; color: var(--ink-soft); }
+.line-route-halo { fill: none; stroke: var(--surface); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.line-route { fill: none; stroke: var(--primary-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.line-route--projected { stroke-dasharray: 4 3; }
+.line-annotations[hidden] { display: none; }
+.line-marker circle { fill: var(--surface); stroke: var(--primary-deep); stroke-width: 1; }
+.line-marker text { fill: var(--primary-deep); font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+.line-figure-key { list-style: decimal; padding-left: 1.7em; text-align: left; margin: var(--space-2) 0 0; }
+.line-detail .line-figure-key li { font-size: 13px; line-height: 1.8; }
+.line-figure-key li::marker { font-family: var(--font-mono); color: var(--primary-deep); }
+.line-atlas-credit a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.station-list { list-style: decimal; padding-left: 1.7em; }
+.station-list li { padding: var(--space-1); border-bottom: 1px solid var(--hairline); }
+.station-list li::marker { color: var(--muted); font-family: var(--font-mono); }
+.line-practice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.line-practice-item { margin: var(--space-2) 0; }
+.line-practice-item a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); text-decoration: underline; }
+.evidence-chip { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); background: var(--surface-soft); color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.evidence-chip--morphology { background: var(--surface-soft); }
+.evidence-chip--animal { background: var(--surface-sink); }
+.evidence-chip--clinical { background: var(--surface); border-style: double; }
+.evidence-chip--hypothesis { background: var(--bg); border-style: dashed; }
+.evidence-chip--convention { background: var(--surface); border-style: dotted; }
+.citation-list { padding-left: 1.4em; margin: var(--space-2) 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.citation-list li { margin: var(--space-1) 0; font-size: 13px; }
+.citation-list a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 800px) {
+  .lines-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .lines-nav { position: static; display: flex; gap: var(--space-2); overflow-x: auto; max-height: none; padding-bottom: var(--space-1); }
+  .lines-nav-group { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; margin: 0; }
+  .lines-nav-group h2 { white-space: nowrap; }
+  .lines-nav-item { width: auto; white-space: nowrap; }
+  .line-detail { padding: var(--space-2); }
+  .line-practice { grid-template-columns: minmax(0, 1fr); }
+  .line-atlas { padding: var(--space-2); }
+  .line-figures { grid-template-columns: minmax(0, 340px); justify-content: center; }
+}
+
+
+@media (max-width: 360px) {
+  .home-hero__title {
+    font-size: clamp(26px, 8.6vw, 31px);
+  }
 }

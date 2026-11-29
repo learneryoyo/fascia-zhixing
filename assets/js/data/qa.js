@@ -60,6 +60,60 @@ const qaEntries = [
     articleIds: ["art-body-signals", "art-pain-uncertainty"],
     sourceIds: ["src-research-pending"],
     flags: ["\u9700\u8981\u4E13\u4E1A\u8BC4\u4F30"]
+  },
+  {
+    id: "qa-jingjin-vs-meridian",
+    question: "经筋和经脉有什么区别？",
+    aliases: ["经筋", "经脉", "经筋和经脉", "十二经筋"],
+    answer: "经脉与经筋是《灵枢》中两套并列的描述。经脉以营卫气血的循行与脏腑联系为主，条目有“是动”“所生”等病候；经筋以“起、结、支”描述四肢指爪至颈项、头面的筋性联系，不入脏腑，其病按结段次序排列。两套名称都带“经”，但描述对象不同，不能把经筋当作经脉的别名。",
+    articleIds: ["art-jingjin-reading"],
+    sourceIds: ["src-lingshu-sanjiazhu"],
+    flags: ["演示问答", "不用于诊断"]
+  },
+  {
+    id: "qa-yitong-weishu",
+    question: "“以痛为输”是什么意思？",
+    aliases: ["以痛为输", "以痛为腧", "取痛处", "痛点"],
+    answer: "“以痛为输”出自《灵枢·经筋》，说的是取痛处作为施治位置，不依固定穴表。它回答“取哪里”，不回答工具、力度、时长或由谁来做。原文还把燔针限定在寒急，并明确说热则筋纵不收、无用燔针。本站只解释这层含义，不提供操作步骤。",
+    articleIds: ["art-yitong-weishu"],
+    sourceIds: ["src-lingshu-sanjiazhu"],
+    flags: ["演示问答", "不提供操作"]
+  },
+  {
+    id: "qa-jingjin-vs-fascia-line",
+    question: "经筋和肌筋膜经线有什么不同？",
+    aliases: ["经筋和筋膜链", "经筋是筋膜链吗", "肌筋膜经线", "筋膜链"],
+    answer: "《灵枢》经筋以“结”描述古代身体关系，不入脏腑，也不叙述现代意义上的力学传递；《解剖列车》肌筋膜经线以肌肉、筋膜与骨性附着点组织跨关节的力传递，是另一套教学地图。两者可以并排读，但不能逐条对号，也不能互相充当证据。",
+    articleIds: ["art-jingjin-reading"],
+    sourceIds: ["src-lingshu-sanjiazhu", "src-myofascial"],
+    flags: ["演示问答", "模型边界"]
+  },
+  {
+    id: "qa-shidong-suosheng",
+    question: "“是动”和“所生”有什么区别？",
+    aliases: ["是动", "所生", "是动所生", "经脉病候"],
+    answer: "“是动”和“所生”是《灵枢·经脉》列病候的两个层次。传统读法常把“是动”理解为经脉气机异常所出现的表现，把“所生”理解为由该经所主范围进一步产生的病证；三家注对二者的界限有不同解释。本站只做概念说明，不提供症状归经工具，也不据此判断个人病情。",
+    articleIds: ["art-three-commentaries"],
+    sourceIds: ["src-lingshu-sanjiazhu"],
+    flags: ["演示问答", "不做归经工具"]
+  },
+  {
+    id: "qa-three-commentaries",
+    question: "三家注怎么读？",
+    aliases: ["三家注", "马莳", "杨上善", "张介宾", "灵枢三家注"],
+    answer: "先标层级：经文、校勘、马莳注、杨上善注、张介宾注。再分分歧类型：字词、名物、体系、取象、数值或文本残缺。最后判断是否改变操作；会改变操作的分歧必须并列呈现。注家的话不能写成“《灵枢》曰”，本书的删节与重排也不等于三家原书全貌。",
+    articleIds: ["art-three-commentaries"],
+    sourceIds: ["src-lingshu-sanjiazhu"],
+    flags: ["演示问答", "只作阅读方法"]
+  },
+  {
+    id: "qa-yingwei-fifty",
+    question: "营卫五十营是什么？",
+    aliases: ["五十营", "营卫", "营气", "卫气", "一息六寸"],
+    answer: "《灵枢》用呼吸、脉行长度与刻数组织一套时间模型：一息脉行六寸，一周十六丈二尺，约二百七十息；五十周约一万三千五百息、水下百刻。原文的“日行几分”在不同传本与注家之间有出入，本站只保留比例结构，不把绝对值当公式，也不支持“十二经配十二时辰”。",
+    articleIds: ["art-three-commentaries"],
+    sourceIds: ["src-lingshu-sanjiazhu"],
+    flags: ["演示问答", "数值待核验"]
   }
 ];
 const qaById = (id) => qaEntries.find((entry) => entry.id === id);

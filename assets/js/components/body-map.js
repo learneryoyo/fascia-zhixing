@@ -25,6 +25,16 @@ const MARKERS = {
   "st-hip-joint": [0.12, -0.1, 0.1],
 };
 
+/** 使用真实 BodyVista 肌肉模型的槽位；其余槽位沿用椭球示意人体。 */
+const REAL_SLOTS = new Set([
+  "board",
+  "explore",
+  "posture",
+  "posture-stage",
+  "posture-workbench",
+  "home",
+]);
+
 const poses = {};
 
 function poseFor(slot) {
@@ -561,6 +571,40 @@ function setBodyMapScale(root, scale, reset = false) {
   else session?.setScale(scale);
 }
 
+/**
+ * 原地更新已存在的画布：只改状态属性，不重建 DOM、不重建 WebGL 会话。
+ * 真实模型有 460 个表面，重绘一次要重新上传全部顶点，切换体态时不能走这条路。
+ * @returns {boolean} 宿主里没有画布时返回 false，调用方应重新渲染并 bindBodyMap
+ */
+function setBodyMapState(root, { regionId, structureId, view, scale, tensionChain } = {}) {
+  const map = root?.querySelector?.('.body-map');
+  if (!map) return false;
+
+  const slot = map.dataset.bodySlot || "figure";
+  const pose = poseFor(slot);
+
+  if (regionId !== undefined) map.dataset.bodyRegion = regionId || "";
+  if (structureId !== undefined) map.dataset.bodyStructure = structureId || "";
+  if (view) {
+    applyView(pose, view);
+    map.dataset.bodyView = view === "front" ? "front" : "back";
+  }
+  if (Number.isFinite(scale)) {
+    const session = sessions[slot];
+    if (session) session.setScale(scale);
+    else map.dataset.bodyScale = String(scale);
+  }
+  if (tensionChain !== undefined) {
+    const on = Boolean(
+      tensionChain && tensionChain.active && tensionChain.shortRegionId && tensionChain.longRegionId,
+    );
+    map.dataset.chainActive = on ? "1" : "0";
+    map.dataset.chainShort = on ? tensionChain.shortRegionId : "";
+    map.dataset.chainLong = on ? tensionChain.longRegionId : "";
+  }
+  return true;
+}
+
 function bodyMapMarkup({
   selectedRegionId,
   selectedStructureId = "",
@@ -568,6 +612,8 @@ function bodyMapMarkup({
   scale = 1,
   slot = "figure",
   tensionChain = null,
+  poster = null,
+  hint = "",
 } = {}) {
   const pose = poseFor(slot);
   applyView(pose, view);
@@ -580,19 +626,45 @@ function bodyMapMarkup({
       </div>`
     : "";
   const facing = view === "front" ? "正面朝前" : "背面朝前";
-  const anatomy = (slot === "board" || slot === "explore") && __M["data/bodyvista"];
-  if (slot === 'board' && pose.scale) scale = pose.scale;
+  const real = REAL_SLOTS.has(slot);
+  const anatomy = real && __M["data/bodyvista"];
+  if (slot === "board" && pose.scale) scale = pose.scale;
   const chainOn = Boolean(tensionChain && tensionChain.active && tensionChain.shortRegionId && tensionChain.longRegionId);
+  const loadState = real ? (anatomy ? "ready" : "idle") : "";
+  // 海报图先出图，模型就绪后由 CSS 淡出；WebGL 不可用时它就是最终画面。
+  const posterMarkup = poster
+    ? `<img class="body-map__poster" src="${attr(poster.src)}"${
+        poster.width ? ` width="${Number(poster.width)}"` : ""
+      }${poster.height ? ` height="${Number(poster.height)}"` : ""} alt="${attr(
+        poster.alt || "",
+      )}" decoding="async"${poster.priority ? ' fetchpriority="high"' : ""} />`
+    : "";
   return `
-    <div class="body-map" data-body-slot="${attr(slot)}" data-body-view="${attr(view)}" data-body-scale="${Number(scale) || 1}" data-body-region="${attr(selectedRegionId || "")}" data-body-structure="${attr(selectedStructureId || "")}" data-chain-active="${chainOn ? "1" : "0"}" data-chain-short="${attr(tensionChain?.shortRegionId || "")}" data-chain-long="${attr(tensionChain?.longRegionId || "")}">
-      <canvas class="body-map__canvas" tabindex="0" aria-label="可旋转的人体示意，${facing}，当前选中${attr(selectedRegion?.name ?? "")}。按住拖拽旋转，左右方向键切换区域。"></canvas>
-      ${anatomy && slot === 'board' ? `<div class="body-map__tools" role="group" aria-label="模型缩放">
+    <div class="body-map" data-body-slot="${attr(slot)}" data-body-load="${loadState}" data-body-view="${attr(
+      view,
+    )}" data-body-scale="${Number(scale) || 1}" data-body-region="${attr(
+      selectedRegionId || "",
+    )}" data-body-structure="${attr(selectedStructureId || "")}" data-chain-active="${
+      chainOn ? "1" : "0"
+    }" data-chain-short="${attr(tensionChain?.shortRegionId || "")}" data-chain-long="${attr(
+      tensionChain?.longRegionId || "",
+    )}">
+      <div class="body-map__stage">
+        ${posterMarkup}
+        <canvas class="body-map__canvas" tabindex="0" aria-label="可旋转的人体示意，${facing}，当前选中${attr(
+          selectedRegion?.name ?? "",
+        )}。按住拖拽旋转，左右方向键切换区域。"></canvas>
+        ${real ? `<p class="body-map__loading" role="status">模型加载中…</p>` : ""}
+      </div>
+      ${anatomy && slot === "board" ? `<div class="body-map__tools" role="group" aria-label="模型缩放">
         <button type="button" data-body-action="out" aria-label="缩小模型">−</button>
         <output data-body-zoom>${Math.round(scale * 100)}%</output>
         <button type="button" data-body-action="in" aria-label="放大模型">＋</button>
-        <button type="button" data-body-action="reset">复位</button></div>` : ''}
-      <p class="body-map__hint">左右拖动旋转 · 上下拖动移动 · 滚轮或双指缩放 · 双击复位</p>
-      ${anatomy ? '<div class="body-map__caption"><strong>BodyVista · 肌肉与肌腱</strong><a href="image-credits.html#bodyvista">模型来源与许可</a></div>' : caption}
+        <button type="button" data-body-action="reset">复位</button></div>` : ""}
+      <p class="body-map__hint">${esc(
+        hint || "左右拖动旋转 · 上下拖动移动 · 滚轮或双指缩放 · 双击复位",
+      )}</p>
+      ${real ? '<div class="body-map__caption"><strong>BodyVista · 肌肉与肌腱</strong><a href="image-credits.html#bodyvista">模型来源与许可</a></div>' : caption}
     </div>`;
 }
 
@@ -620,11 +692,87 @@ function bindBodyMap(root, { onSelectRegion, onSelectStructure, onScaleChange } 
   if (typeof canvas.getContext !== "function") return () => {};
 
   const slot = map.dataset.bodySlot || "figure";
-  const anatomy = slot === "board" || slot === "explore" ? __M["data/bodyvista"] : null;
+  const real = REAL_SLOTS.has(slot);
   sessions[slot]?.stop();
 
+  const handlers = { onSelectRegion, onSelectStructure, onScaleChange };
+  const stopSlot = () => {
+    sessions[slot]?.stop();
+  };
+
+  // 真实模型取不到时不再退回那个粗糙的椭球示意人体：它和真实解剖差得太远，
+  // 摆在教学页上会被当成"这就是肌肉"。改为留空并说明，图注照旧给出模型来源。
+  const fallback = () => {
+    map.dataset.bodyLoad = "failed";
+    const caption = map.querySelector?.(".body-map__caption");
+    if (caption) {
+      caption.innerHTML =
+        '<strong>三维肌肉模型未能加载</strong><a href="image-credits.html#bodyvista">模型来源与许可</a>';
+    }
+    const stage = map.querySelector?.(".body-map__stage");
+    // 有海报图时海报本身就是真实模型的静态渲染，不再叠一句失败提示。
+    if (stage && !stage.querySelector(".body-map__poster") && !stage.querySelector(".body-map__fallback")) {
+      stage.insertAdjacentHTML(
+        "beforeend",
+        '<p class="body-map__fallback">检查网络后刷新页面即可恢复；下方的部位、结构与经线说明不依赖这个模型。</p>',
+      );
+    }
+  };
+
+  if (!real) {
+    createSession(root, map, canvas, slot, null, handlers);
+    return stopSlot;
+  }
+
+  if (__M["data/bodyvista"]) {
+    map.dataset.bodyLoad = "ready";
+    createSession(root, map, canvas, slot, __M["data/bodyvista"], handlers);
+    return stopSlot;
+  }
+
+  const loader = __M["services/bodyvista-loader"];
+  if (!loader) {
+    fallback();
+    return stopSlot;
+  }
+
+  map.dataset.bodyLoad = "loading";
+  const settle = (result) => {
+    // 加载期间宿主可能已被重绘或移除，此时不再启动，避免泄漏 WebGL 上下文。
+    if (map.isConnected === false) return;
+    if (result?.ok && __M["data/bodyvista"]) {
+      map.dataset.bodyLoad = "ready";
+      createSession(root, map, canvas, slot, __M["data/bodyvista"], handlers);
+    } else {
+      fallback();
+    }
+  };
+
+  try {
+    loader.loadBodyVista().then(settle).catch(() => settle({ ok: false }));
+  } catch (error) {
+    settle({ ok: false });
+  }
+
+  return stopSlot;
+}
+
+/**
+ * 建立一个绘制会话：上传网格、绑定指针交互、启动渲染循环。
+ * @param {object|null} anatomy  BodyVista 数据；为空时用椭球示意人体
+ * @returns {() => void} 停止会话
+ */
+function createSession(
+  root,
+  map,
+  canvas,
+  slot,
+  anatomy,
+  { onSelectRegion, onSelectStructure, onScaleChange } = {},
+) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
   if (!gl) {
+    map.dataset.bodyLoad = "nogl";
     map.insertAdjacentHTML("beforeend", `<p class="body-map__hint">当前浏览器无法显示立体人体。</p>`);
     return () => {};
   }
@@ -670,7 +818,7 @@ function bindBodyMap(root, { onSelectRegion, onSelectStructure, onScaleChange } 
   let gesture = false;
   let panning = false;
   let clickTimer;
-  const defaultScale = slot === 'board' ? 1.35 : 1;
+  const defaultScale = Number(map.dataset.bodyScale) || (slot === 'board' ? 1.35 : 1);
   const cameraFit = slot === 'explore' ? 1.25 : 1;
   const setScale = (scale) => {
     if (!Number.isFinite(scale)) return;
@@ -983,5 +1131,11 @@ function bindBodyMap(root, { onSelectRegion, onSelectStructure, onScaleChange } 
   return stop;
 }
 
-  __M["components/body-map"] = { bodyMapMarkup, bindBodyMap, setBodyMapScale, batchParts };
+  __M["components/body-map"] = {
+    bodyMapMarkup,
+    bindBodyMap,
+    setBodyMapScale,
+    setBodyMapState,
+    batchParts,
+  };
 })();

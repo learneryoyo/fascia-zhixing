@@ -12,6 +12,7 @@
  */
 
 const desktopNav = [
+  { id: "posture", href: "posture.html", label: "久坐体态" },
   { id: "explore", href: "explore.html", label: "身体探索" },
   { id: "library", href: "library.html", label: "筋膜科普" },
   { id: "culture", href: "culture.html", label: "东方动养" },
@@ -21,6 +22,7 @@ const desktopNav = [
 
 const mobileNav = [
   { id: "home", href: "index.html", label: "首页", icon: "Home" },
+  { id: "posture", href: "posture.html", label: "体态", icon: "List" },
   { id: "explore", href: "explore.html", label: "身体", icon: "Compass" },
   { id: "library", href: "library.html", label: "科普", icon: "BookOpen" },
   { id: "exercises", href: "exercises.html", label: "练习", icon: "Dumbbell" },
@@ -71,8 +73,8 @@ function headerMarkup(active) {
             ${icon("Search", 17)}
             <span>搜索</span>
           </button>
-          <a href="${root()}onboarding.html" class="btn btn--primary btn--sm header-cta">
-            开始自查
+          <a href="${root()}posture.html" class="btn btn--primary btn--sm header-cta">
+            体态复测
             ${icon("ArrowRight", 15)}
           </a>
         </div>
@@ -106,16 +108,17 @@ function footerMarkup() {
           </div>
           <div>
             <h3>使用</h3>
+            <a href="${root()}posture.html">久坐体态</a>
             <a href="${root()}explore.html">身体探索</a>
             <a href="${root()}library.html">筋膜科普</a>
             <a href="${root()}exercises.html">练习中心</a>
           </div>
           <div>
             <h3>东方动养</h3>
-            <a href="${root()}culture-wuxing.html">五行专题</a>
-            <a href="${root()}culture-yinyang.html">阴阳专题</a>
-            <a href="${root()}culture-seasons.html">四时与节气</a>
+            <a href="${root()}culture-jingjin.html">经筋</a>
+            <a href="${root()}culture-maps.html">三套地图</a>
             <a href="${root()}culture-daoyin.html">传统导引</a>
+            <a href="${root()}culture.html#more-culture">更多文化背景</a>
           </div>
         </div>
       </div>

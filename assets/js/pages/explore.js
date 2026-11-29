@@ -7,6 +7,8 @@
   const { attr, esc } = __M["ui"];
   const { regions, structures, structuresByRegion, structureById } = __M["data/index"];
   const { postureById, postureProfiles } = __M["data/posture"];
+  const { lines } = __M["data/lines"];
+  const { citationListMarkup } = __M["components/sources"];
   const { articleById } = __M["data/articles"];
   const { exerciseById, exerciseDuration } = __M["data/exercises"];
   const { sources } = __M["data/sources"];
@@ -152,7 +154,12 @@ function chainTabMarkup() {
   return `
     <div class="explore-panel__section chain-copy">
       <p>${esc(posture.observation)}</p>
-      <p class="muted">${esc(posture.lineName)}。模型只有肩颈、胸背、髋部三个学习区，不能显示左右高低。</p>
+      <p class="muted">候选经线（教学假设）：${posture.lineIds.map((id) => {
+        const line = lines.find((item) => item.id === id);
+        return line
+          ? `<a class="inline-link" href="lines.html?line=${attr(id)}">${esc(line.name)}</a>`
+          : `<span>经线资料待补充（${esc(id)}）</span>`;
+      }).join("、")}。模型只有肩颈、胸背、髋部三个学习区，不能显示左右高低。</p>
       <div class="chain-pair">
         <div>
           <span class="chain-pair__tag chain-pair__tag--long">常见酸痛侧</span>
@@ -168,6 +175,9 @@ function chainTabMarkup() {
       <h3>建议顺序</h3>
       <ol class="chain-order">${posture.order.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>
       <p>${esc(posture.check)}</p>
+      <h3>哪些观察会削弱这个假设</h3>
+      <p>${esc(posture.falsifier)}</p>
+      ${citationListMarkup(posture.citations)}
       <div class="chain-links">
         ${posture.exerciseIds
           .map((id) => {

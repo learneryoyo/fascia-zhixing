@@ -58,6 +58,7 @@ const exercises = [
   },
   {
     id: "ex-wall-angel",
+    referenceImage: {"src": "assets/img/exercises/wall-angel.webp", "small": "assets/img/exercises/wall-angel-600.webp", "width": 1200, "height": 675, "alt": "AI生成的成年示范者背靠墙站立，手臂呈W形、肘部弯曲；靠墙天使的静态准备姿势参考，待专业动作审核。"},
     title: "\u9760\u5899\u5929\u4F7F\uFF08\u7B80\u5316\u7248\uFF09",
     summary: "\u5728\u5899\u9762\u53CD\u9988\u4E0B\u7EC3\u4E60\u80A9\u80DB\u4E0A\u56DE\u65CB\u4E0E\u80F8\u690E\u4F38\u5C55\uFF0C\u4E0D\u8FFD\u6C42\u624B\u81C2\u8D34\u5899\u5230\u5E95\u3002",
     regionIds: ["shoulder-neck", "chest-back"],
@@ -195,6 +196,7 @@ const exercises = [
   },
   {
     id: "ex-hip-90-90",
+    referenceImage: {"src": "assets/img/exercises/hip-90-90.webp", "small": "assets/img/exercises/hip-90-90-600.webp", "width": 1200, "height": 675, "alt": "AI生成的成年示范者坐于垫上，前后腿弯曲、双手在身后支撑；90/90髋部转换的静态坐姿参考，待专业动作审核。"},
     title: "90/90 \u9ACB\u90E8\u8F6C\u6362",
     summary: "\u5728\u5750\u59FF\u4E2D\u7EC3\u4E60\u9ACB\u7684\u5185\u5916\u65CB\u8F6C\u6362\uFF0C\u5E45\u5EA6\u5C0F\u4E5F\u53EF\u4EE5\u6709\u4FE1\u606F\u3002",
     regionIds: ["hip"],
@@ -222,6 +224,7 @@ const exercises = [
   },
   {
     id: "ex-side-lying-leg",
+    referenceImage: {"src": "assets/img/exercises/side-lying-leg.webp", "small": "assets/img/exercises/side-lying-leg-600.webp", "width": 1200, "height": 675, "alt": "AI生成的成年示范者侧卧，下方腿微屈、上方腿伸直轻抬；侧卧髋外展的静态姿势参考，待专业动作审核。"},
     title: "\u4FA7\u5367\u9ACB\u5916\u5C55",
     summary: "\u7528\u4FA7\u5367\u59FF\u52BF\u7EC3\u4E60\u81C0\u4E2D\u808C\u53C2\u4E0E\uFF0C\u5E45\u5EA6\u5C0F\u3001\u901F\u5EA6\u6162\uFF0C\u91CD\u70B9\u5728\u9AA8\u76C6\u7A33\u5B9A\u3002",
     regionIds: ["hip"],

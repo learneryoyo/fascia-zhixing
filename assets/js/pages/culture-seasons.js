@@ -2,7 +2,7 @@
 (function () {
   const { startPage, setTitle } = __M["page"];
   const { icon } = __M["icons"];
-  const { ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
+  const { ArchiveNotice, ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
   const { seasonTopics, solarTerms } = __M["data/culture"];
 
 /**
@@ -207,11 +207,7 @@ function mount() {
   document.getElementById("main").innerHTML = `
     <div class="page seasons-page">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="面包屑">
-          <span><a href="index.html">首页</a></span>
-          <span><span class="breadcrumbs__sep">/</span><a href="culture.html">东方动养</a></span>
-          <span><span class="breadcrumbs__sep">/</span><span aria-current="page">四时与节气</span></span>
-        </nav>
+        ${ArchiveNotice({ label: "四时与节气" })}
 
         ${heroMarkup()}
         ${statusMarkup()}

@@ -1,370 +1,335 @@
-/* pages/culture —— 经典脚本版本（由 ES Module 转换，供 file:// 直接打开） */
+/* pages/culture —— 东方动养入口：古人怎么说“筋”，又怎么“动” */
 (function () {
   const { startPage, setTitle } = __M["page"];
   const { icon } = __M["icons"];
   const { DemoNotice, ReviewBadge, SectionHeading, attr, esc } = __M["ui"];
-  const { cultureTags, practiceVersions, seasonTopics, wuxingElements, yinyangConcepts } = __M["data/culture"];
-  const { claimTypeLabel, sources } = __M["data/sources"];
-  const { articles } = __M["data/articles"];
-  const { wuxingPhotoMarkup, wuxingCardsMarkup } = __M["components/culture-media"];
+  const { jingjinTemplate = [] } = __M["data/jingjin"] || {};
+  const { articles = [] } = __M["data/articles"] || {};
+  const { sourceById = () => undefined } = __M["data/sources"] || {};
 
-/**
- * Eastern movement & culture hub.
- *
- * Four topic routes, a five-phase strip, the four claim markers, an index of
- * practices / solar terms / yin-yang concepts, tag chips and the culture
- * source list. Static page — no state beyond the links themselves.
- */
+  /**
+   * 入口页只回答三个问题：这一面讲什么、和筋膜有什么关系、从哪里开始读。
+   * 五个版块：首屏（含六字横条）、三章、回到体态、怎么读这里的说法、更多文化背景。
+   */
 
-const ROUTES = [
-  {
-    href: "culture-wuxing.html",
-    index: "01",
-    title: "五行专题",
-    summary:
-      "关系视图与方位配属图两套视图，配合文字等效列表。五个主题是本产品的编辑策划，不是体质测试。",
-    accent: "var(--wx-mu)",
-    tag: "传统文化 · 传统医学理论",
-    iconName: "Compass",
-  },
-  {
-    href: "culture-yinyang.html",
-    index: "02",
-    title: "阴阳专题",
-    summary: "先讲传统观念，再看可观察的动作对照，最后处理一份待核验的文献讨论。",
-    accent: "var(--wx-shui)",
-    tag: "传统文化 · 作者观点",
-    iconName: "Feather",
-  },
-  {
-    href: "culture-seasons.html",
-    index: "03",
-    title: "四时与节气",
-    summary:
-      "24 节气的历法背景与季节专题。未接入权威历表前明确标注演示状态，不按固定农历日期判断。",
-    accent: "var(--wx-tu)",
-    tag: "传统文化 · 历法说明",
-    iconName: "Sun",
-  },
-  {
-    href: "culture-daoyin.html",
-    index: "04",
-    title: "传统导引",
-    summary:
-      "八段锦、五禽戏、易筋经、太极拳四个功法的版本与教学来源。不同版本不拼接成“古传统一套路”。",
-    accent: "var(--wx-huo)",
-    tag: "传统文化 · 现代研究",
-    iconName: "Mountain",
-  },
-];
-
-/** The data layer still stores React-router paths; map them to flat files. */
-const HREF_FOR_ROUTE = {
-  "/culture/wuxing": "culture-wuxing.html",
-  "/culture/yinyang": "culture-yinyang.html",
-  "/culture/seasons": "culture-seasons.html",
-  "/culture/daoyin": "culture-daoyin.html",
-  "/culture": "culture.html",
-};
-
-/** What each claim marker means, in the order the legend shows them. */
-const CLAIM_NOTES = {
-  traditional_culture: "文化背景与语汇来源",
-  traditional_medicine: "体系内配属，不等于现代器官病理",
-  author_view: "有明确作者，但论证待核验",
-  modern_research: "说明人群、干预、结局与局限",
-};
-
-function heroMarkup() {
-  return `
-    <header class="culture-hero culture-hero--editorial">
-      <div class="culture-hero__copy">
-      <p class="eyebrow">东方动养 · 文化读本</p>
-      <h1>五色之间，<br>读自然与身体。</h1>
-      <p class="culture-hero__lead">
-        从竹叶的舒展、水面的涟漪，到四时的更替。
-        沿着五行、阴阳与传统导引，走近中国传统文化中的身体观。
-      </p>
-      <div class="culture-hero__meta">
-        ${ReviewBadge()}
-        <span>全部为演示内容 · 不构成诊断或运动处方</span>
-      </div>
-      </div>
-      <div class="culture-hero__photos" aria-label="五行自然意象">
-        <a href="culture-wuxing.html?element=mu" aria-label="阅读木的文化主题">${wuxingPhotoMarkup(wuxingElements[0], { eager: true, sizes: "(max-width: 760px) 45vw, 24vw" })}</a>
-        <a href="culture-wuxing.html?element=huo" aria-label="阅读火的文化主题">${wuxingPhotoMarkup(wuxingElements[1], { sizes: "(max-width: 760px) 45vw, 24vw" })}</a>
-        <a href="culture-wuxing.html?element=shui" aria-label="阅读水的文化主题">${wuxingPhotoMarkup(wuxingElements[4], { sizes: "(max-width: 760px) 90vw, 48vw" })}</a>
-      </div>
-    </header>`;
-}
-
-function disclaimerMarkup() {
-  return `
-    <div class="culture-disclaimer">
-      <h2>阅读前请先知道</h2>
-      <ul>
-        <li>
-          <strong>文化表达不是诊疗。</strong>
-          五行、阴阳在这里是理解关系与变化的框架，不是体质判定、脏腑评分或疾病推断工具。
-        </li>
-        <li>
-          <strong>五种颜色不是身体信号。</strong>
-          木青、火赤、土黄、金白、水玄只用于内容索引与页面主题。错误、警告、成功状态另有独立语义，不借用五行色。
-        </li>
-        <li>
-          <strong>主题名称是编辑策划。</strong>
-          “舒展、动起、稳住、有度、静息”是本产品原创的浏览主题，不是古籍原文，也不是标准运动处方。
-        </li>
-        <li>
-          <strong>每个说法都留出处。</strong>
-          页面中的传统配属与研究范围可追溯到具体来源；书目信息不全时保持空白，不补造页码与引语。
-        </li>
-      </ul>
-    </div>`;
-}
-
-function routesMarkup() {
-  return `
-    <section class="section section--tight culture-routes">
-      ${SectionHeading({
-        index: "01",
-        eyebrow: "四个专题",
-        title: "四个文化专题",
-        description:
-          "从阴阳的变化、五行的关系，到四时节气与传统导引，选择你想先读的一章。",
-      })}
-      <div class="culture-route-grid">
-        ${ROUTES.map(
-          (route) => `
-          <a
-            class="culture-route"
-            href="${attr(route.href)}"
-            style="--route-accent: ${attr(route.accent)}"
-          >
-            <div class="culture-route__head">
-              <span class="culture-route__icon" aria-hidden="true">${icon(route.iconName, 18)}</span>
-              <span class="mono">${esc(route.index)}</span>
-              ${icon("ArrowUpRight", 16, "culture-route__arrow")}
-            </div>
-            <h3>${esc(route.title)}</h3>
-            <p>${esc(route.summary)}</p>
-            <span class="culture-route__tag">${esc(route.tag)}</span>
-          </a>`,
-        ).join("")}
-      </div>
-    </section>`;
-}
-
-function elementsMarkup() {
-  return `
-    <section class="section section--tight">
-      ${SectionHeading({
-        index: "02",
-        eyebrow: "五个浏览主题",
-        title: "五行知意",
-        description:
-          "五个主题各有传统色类、方位与季节配属。点击进入专题可以查看关系图、来源与可关联的教育内容。",
-        action: `<a class="inline-link" href="culture-wuxing.html">打开五行专题${icon("ArrowRight", 14)}</a>`,
-      })}
-      ${wuxingCardsMarkup(wuxingElements)}
-      <p class="culture-fineprint">
-        色类与方位配属为传统说法，属文化框架内的转述；「舒展 / 动起 / 稳住 / 有度 / 静息」为本产品编辑策划主题。
-      </p>
-    </section>`;
-}
-
-function claimsMarkup() {
-  return `
-    <section class="section section--tight">
-      ${SectionHeading({
-        index: "03",
-        eyebrow: "四种内容标记",
-        title: "同一页面上，说法之间的界线要看得见",
-        description:
-          "文化内容按四种标记区分。简短的事实问题直接回答并给出处，不机械套用四段模板。",
-      })}
-      <div class="claim-legend">
-        ${Object.keys(claimTypeLabel)
-          .map(
-            (key) => `
-          <div class="claim-chip claim-chip--${attr(key)}">
-            <span class="claim-chip__dot" aria-hidden="true"></span>
-            <span class="claim-chip__label">${esc(claimTypeLabel[key])}</span>
-            <span class="claim-chip__note">${esc(CLAIM_NOTES[key] || "")}</span>
-          </div>`,
-          )
-          .join("")}
-      </div>
-      ${DemoNotice()}
-    </section>`;
-}
-
-function indexColumnsMarkup() {
-  const column = (iconName, title, items) => `
-    <div class="culture-index-block">
-      <h3>${icon(iconName, 16)}${esc(title)}</h3>
-      <ul>
-        ${items
-          .map(
-            (item) => `
-          <li>
-            <a href="${attr(item.href)}">
-              <span>${esc(item.label)}</span>
-              <span class="mono">${esc(item.meta)}</span>
-            </a>
-          </li>`,
-          )
-          .join("")}
-      </ul>
-    </div>`;
-
-  return `
-    <section class="section section--tight">
-      ${SectionHeading({
-        index: "04",
-        eyebrow: "功法与节气",
-        title: "四个功法、五个季节专题",
-        description:
-          "导引与节气都在这里先做文化介绍，再接入练习。没有授权教学视频时不显示假播放。",
-      })}
-      <div class="culture-index-columns">
-        ${column(
-          "Mountain",
-          "传统导引",
-          practiceVersions.map((practice) => ({
-            href: `culture-daoyin.html#${practice.id}`,
-            label: practice.name,
-            meta: `${practice.movements.length} 式`,
-          })),
-        )}
-        ${column(
-          "Sun",
-          "四时与节气",
-          seasonTopics.map((season) => ({
-            href: `culture-seasons.html#${season.id}`,
-            label: season.name,
-            meta: season.season,
-          })),
-        )}
-        ${column(
-          "BookOpen",
-          "阴阳导读",
-          yinyangConcepts.map((concept) => ({
-            href: `culture-yinyang.html#${concept.id}`,
-            label: concept.name,
-            meta: claimTypeLabel[concept.claimType],
-          })),
-        )}
-      </div>
-    </section>`;
-}
-
-function tagsMarkup() {
-  const extra = [
-    { href: "library.html?tab=articles&culture=wuxing", label: "知识库 · 五行" },
-    { href: "library.html?tab=articles&culture=yinyang", label: "知识库 · 阴阳" },
-    { href: "exercises.html?culture=daoyin", label: "练习 · 导引" },
-    { href: "library.html", label: "全部知识条目" },
-    { href: "exercises.html", label: "全部练习" },
+  const CHAPTERS = [
+    {
+      href: "culture-jingjin.html",
+      index: "01",
+      title: "经筋",
+      subtitle: "古籍里的“筋”",
+      description:
+        "十二经筋的起点、结段与其病。引文分经文、注、站点转述三层，先讲古人怎么说，再讲站里怎么读。",
+      action: "读十二经筋",
+      iconName: "Layers",
+    },
+    {
+      href: "culture-maps.html",
+      index: "02",
+      title: "三套地图",
+      subtitle: "经筋 · 经线 · 经络",
+      description:
+        "同一行目，三套答案：对象、方法、证据都不同。还有一条结构差别——经络不跨中线，螺旋线必须跨。",
+      action: "看它们各能说到哪",
+      iconName: "Compass",
+    },
+    {
+      href: "culture-daoyin.html",
+      index: "03",
+      title: "导引",
+      subtitle: "课间能用的传统动作",
+      description:
+        "三个课间练习、三个读动作的词（开合、动静、张弛），以及八段锦与五禽戏的版本与教学入口。",
+      action: "看八段锦与五禽戏",
+      iconName: "Mountain",
+    },
   ];
 
-  return `
-    <section class="section section--tight">
-      ${SectionHeading({
-        index: "05",
-        eyebrow: "文化标签",
-        title: "在知识库与练习中心里按标签检索",
-        description:
-          "标签只影响浏览入口与视觉主题，不参与练习推荐规则。推荐仍依据实际目标、适用限制与专业审核。",
-      })}
-      <div class="culture-tag-row">
-        ${cultureTags
-          .map(
-            (tag) =>
-              `<a class="chip" href="${attr(HREF_FOR_ROUTE[tag.to] || tag.to)}">${esc(tag.label)}</a>`,
-          )
-          .join("")}
-        ${extra
-          .map((item) => `<a class="chip chip--quiet" href="${attr(item.href)}">${esc(item.label)}</a>`)
-          .join("")}
-      </div>
-    </section>`;
-}
+  /** 原文里出现的部位词，与站内四类体态的部位相近；只作对照，不做判断。 */
+  const POSTURE_LINKS = [
+    {
+      id: "forward-head",
+      name: "头前伸",
+      words: "项、肩",
+      note: "“项筋急”“肩不举”",
+    },
+    {
+      id: "rounded-shoulder",
+      name: "圆肩",
+      words: "肩、缺盆",
+      note: "“肩不举”“缺盆中纽痛”",
+    },
+    {
+      id: "desk-hip",
+      name: "久坐腰酸",
+      words: "脊、腰",
+      note: "“脊反折”“腰反折不能俯”",
+    },
+    {
+      id: "uneven-shoulder",
+      name: "高低肩",
+      words: "肩、髀",
+      note: "“肩不举”“前引髀”",
+    },
+  ];
 
-function readingMarkup() {
-  const ids = ["art-wuxing-reading", "art-solar-terms-reading", "art-daoyin-versions"];
-  return `<section class="section section--tight">
-    ${SectionHeading({ eyebrow: "文化读本 / FIELD NOTES", title: "从一段文字，读到一处风景", description: "先读出处，再看意象。三篇短文，沿着五行、四时与导引继续探索。" })}
-    <div class="culture-reading">
-      ${ids.map((id, index) => {
-        const article = articles.find((item) => item.id === id);
-        return `<a class="culture-route" href="article.html?id=${attr(id)}">
-          <span class="mono">读本 / 0${index + 1}</span>
-          <h3>${esc(article.title)}</h3><p>${esc(article.summary)}</p>
-          <span class="inline-link">约 ${article.readingMinutes} 分钟${icon("ArrowRight", 14)}</span>
-        </a>`;
-      }).join("")}
-    </div>
-  </section>`;
-}
+  const READING_KEYS = [
+    {
+      term: "经文是什么",
+      body: "古籍原文，按“卷第几·篇名第几”定位，不写页码。引文只放短句，不搬长段。",
+    },
+    {
+      term: "注是什么",
+      body: "马莳、杨上善、张介宾的读法。注家的话不等于原文，页面上分层标注。",
+    },
+    {
+      term: "站点转述是什么",
+      body: "本站把原文改写成学生能读懂的短句，标“站点转述”。它属于网站约定，不是古籍原话。",
+    },
+  ];
 
-function sourcesMarkup() {
-  const cultureSources = sources.filter((source) =>
-    ["culture", "standard", "research"].includes(source.contentType),
-  );
+  const ARCHIVE = [
+    { href: "culture-wuxing.html", label: "五行专题", note: "色类与方位配属" },
+    { href: "culture-yinyang.html", label: "阴阳深读", note: "关系语汇的完整讨论" },
+    { href: "culture-seasons.html", label: "四时与节气", note: "24 节气的历法背景" },
+    { href: "culture-yingwei.html", label: "营卫三只钟", note: "呼吸、昼夜与五十营换算" },
+  ];
 
-  return `
-    <section class="section section--tight culture-sources">
-      ${SectionHeading({
-        index: "06",
-        eyebrow: "参考资料",
-        title: "文化部分的来源",
-        description:
-          "以转述和可核验链接为主。资料之间相互矛盾或不足时保留其限制，不通过拼接变成确定事实。",
-      })}
-      <ol class="culture-source-list">
-        ${cultureSources
-          .map(
-            (source, index) => `
-          <li>
-            <span class="mono">[${String(index + 1).padStart(2, "0")}]</span>
-            <div>
-              <p class="culture-source-list__title">${esc(source.title)}</p>
-              ${
-                source.url
-                  ? `<a href="${attr(source.url)}" target="_blank" rel="noreferrer">${esc(source.url)}</a>`
-                  : ""
-              }
-              <p class="culture-source-list__note">${esc(source.note)}</p>
+  function heroMarkup() {
+    return `
+      <header class="cx-hero">
+        <div class="cx-hero__copy">
+          <p class="eyebrow">东方动养 · 古籍与导引</p>
+          <h1>古人怎么说“筋”，<br />又怎么“动”</h1>
+          <p class="cx-hero__lead">
+            《灵枢》用“起、盛、结、联、上、终”描述筋。站里把它和现代筋膜知识并排读，
+            不互相证明：一边是古籍模型，一边是可观察的身体。
+          </p>
+          <div class="cx-hero__meta">
+            ${ReviewBadge()}
+            <span>不构成诊断或运动处方</span>
+          </div>
+        </div>
+        <figure class="cx-hero__figure">
+          <img
+            src="assets/img/culture-study.webp"
+            width="1440"
+            height="810"
+            alt="阳光下的线装书、竹叶与青瓷茶杯，AI 生成的文化氛围图。"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      </header>`;
+  }
+
+  function sixMarkup() {
+    return `
+      <section class="cx-six" aria-label="十二经筋的六个字：起、盛、结、联、上、终">
+        <ol>
+          ${jingjinTemplate
+            .map(
+              (item) => `
+            <li>
+              <strong>${esc(item.step)}</strong>
+              <span>${esc(item.text)}</span>
+            </li>`,
+            )
+            .join("")}
+        </ol>
+        <p class="cx-six__note">
+          这六个字是《灵枢》描述一条经筋的次序，不是人体路径图。本站不绘制经筋走行。
+        </p>
+      </section>`;
+  }
+
+  function chaptersMarkup() {
+    return `
+      <section class="section section--tight">
+        <div class="container">
+          ${SectionHeading({
+            index: "01",
+            eyebrow: "三章",
+            title: "从哪一章开始读",
+            description:
+              "三章按“与久坐体态、筋膜科普的关联度”排。读第二章前，建议先看第一章的六个字。",
+          })}
+          <div class="cx-chapters">
+            ${CHAPTERS.map(
+              (chapter) => `
+              <a class="cx-chapter" href="${attr(chapter.href)}">
+                <span class="cx-chapter__no mono">${esc(chapter.index)}</span>
+                <h3>${esc(chapter.title)}</h3>
+                <p class="cx-chapter__sub">${esc(chapter.subtitle)}</p>
+                <p class="cx-chapter__desc">${esc(chapter.description)}</p>
+                <span class="cx-chapter__go">${esc(chapter.action)}${icon("ArrowRight", 14)}</span>
+              </a>`,
+            ).join("")}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function posturesMarkup() {
+    return `
+      <section class="section section--tight section--tint">
+        <div class="container">
+          ${SectionHeading({
+            index: "02",
+            eyebrow: "回到体态",
+            title: "读完古人怎么说，回到自己的坐姿",
+            description:
+              "下面四类体态在站内有对应的观察顺序和练习。括号里是古籍原文中相近的部位词，只表示“说的是差不多的地方”。",
+          })}
+          <div class="cx-postures">
+            ${POSTURE_LINKS.map(
+              (item) => `
+              <a class="cx-posture" href="posture.html?pattern=${attr(item.id)}">
+                <strong>${esc(item.name)}</strong>
+                <span class="cx-posture__words">原文相近的部位词：${esc(item.words)}</span>
+                <span class="cx-posture__note">${esc(item.note)}</span>
+              </a>`,
+            ).join("")}
+          </div>
+          <p class="culture-fineprint">
+            这些只是原文出现的部位词与站内体态的相近处：不表示你属于哪条经筋，不用于判断，也不打分。
+          </p>
+        </div>
+      </section>`;
+  }
+
+  function keysMarkup() {
+    return `
+      <section class="section section--tight">
+        <div class="container">
+          ${SectionHeading({
+            index: "03",
+            eyebrow: "怎么读这里的说法",
+            title: "三行就够：经文、注、站点转述",
+            description:
+              "同一页上三种文字，来源和可靠程度不同。看到一句话，先分清它属于哪一层。",
+          })}
+          <div class="cx-keys">
+            ${READING_KEYS.map(
+              (item, index) => `
+              <div class="cx-key">
+                <span class="mono">0${index + 1}</span>
+                <h3>${esc(item.term)}</h3>
+                <p>${esc(item.body)}</p>
+              </div>`,
+            ).join("")}
+          </div>
+          <p class="cx-keys__more">
+            四种内容标记（传统文化、传统医学理论、作者观点、现代研究）的完整说明见
+            <a href="about.html#method">内容方法</a>。
+          </p>
+        </div>
+      </section>`;
+  }
+
+  function archiveMarkup() {
+    const articleLinks = ["art-wuxing-reading", "art-solar-terms-reading", "art-daoyin-versions"]
+      .map((id) => articles.find((item) => item.id === id))
+      .filter(Boolean);
+
+    return `
+      <section class="section section--tight">
+        <div class="container">
+          <details class="cx-archive-block" id="more-culture">
+            <summary>
+              <span>
+                <strong>更多文化背景</strong>
+                <span class="cx-archive-block__hint">五行、阴阳深读、节气与营卫，共四页</span>
+              </span>
+              ${icon("ChevronDown", 16)}
+            </summary>
+            <div class="cx-archive-block__body">
+              <p class="cx-archive-block__lead">
+                这些与体态主线关系较远，保留作文化背景。页面都还在，只是不再放在主路径上。
+              </p>
+              <ul class="cx-archive-list">
+                ${ARCHIVE.map(
+                  (item) => `
+                  <li>
+                    <a href="${attr(item.href)}">
+                      <strong>${esc(item.label)}</strong>
+                      <span>${esc(item.note)}</span>
+                    </a>
+                  </li>`,
+                ).join("")}
+              </ul>
+              <div class="cx-archive-reading">
+                <span class="mono">读本 / FIELD NOTES</span>
+                <ul>
+                  ${articleLinks
+                    .map(
+                      (article) => `
+                    <li>
+                      <a href="article.html?id=${attr(article.id)}">${esc(article.title)}</a>
+                      <span class="mono">约 ${esc(String(article.readingMinutes))} 分钟</span>
+                    </li>`,
+                    )
+                    .join("")}
+                </ul>
+              </div>
+              <p class="cx-archive-block__foot">
+                完整书目、授权与核验状态见<a href="about.html#sources">资料来源</a>；
+                经筋专题、三套地图与传统导引三页各自列出本章来源。
+              </p>
             </div>
-          </li>`,
-          )
-          .join("")}
-      </ol>
-    </section>`;
-}
+          </details>
+        </div>
+      </section>`;
+  }
 
-function mount() {
-  startPage("culture");
-  setTitle("东方动养");
+  function sourcesMarkup() {
+    const lingshu = sourceById("src-lingshu-sanjiazhu");
+    const qigong = sourceById("src-sport-qigong");
 
-  document.getElementById("main").innerHTML = `
-    <div class="page culture-page">
+    return `
       <div class="container">
-        ${heroMarkup()}
-        ${routesMarkup()}
-        ${readingMarkup()}
-        ${elementsMarkup()}
-        ${disclaimerMarkup()}
-        ${claimsMarkup()}
-        ${indexColumnsMarkup()}
-        ${tagsMarkup()}
-        ${sourcesMarkup()}
-      </div>
-    </div>`;
-}
+        <div class="cx-sources-line">
+          <p>
+            <strong>${esc(lingshu?.title || "黄帝内经灵枢三家注")}</strong>
+            <span class="mono">按“卷·篇”定位，无印刷页码</span>
+          </p>
+          <p>
+            <strong>${esc(qigong?.title || "国家体育总局健身气功管理中心：四种健身气功介绍")}</strong>
+            <span class="mono">仅书目与官方链接，不复制教学影像</span>
+          </p>
+          <p class="cx-sources-line__more">
+            完整来源见<a href="about.html#sources">资料来源</a>。
+          </p>
+        </div>
+        ${DemoNotice({ compact: true })}
+      </div>`;
+  }
 
-mount();
+  function mount() {
+    startPage("culture");
+    setTitle("东方动养");
+
+    document.getElementById("main").innerHTML = `
+      <div class="page cx-page cx-hub">
+        <div class="container">
+          ${heroMarkup()}
+          ${sixMarkup()}
+        </div>
+        ${chaptersMarkup()}
+        ${posturesMarkup()}
+        ${keysMarkup()}
+        ${archiveMarkup()}
+        ${sourcesMarkup()}
+      </div>`;
+
+    // 页脚“更多文化背景”直接带 #more-culture 进来时，展开折叠区。
+    const archive = document.getElementById("more-culture");
+    if (archive && typeof location !== "undefined" && location.hash === "#more-culture") {
+      archive.open = true;
+    }
+  }
+
+  mount();
 
   __M["pages/culture"] = {};
 })();
